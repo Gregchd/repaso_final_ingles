@@ -897,7 +897,7 @@ function vVocab(){const all=[];MODS.forEach(m=>m.vocab&&all.push(...m.vocab));vi
 let tid;
 function vMock(){clearInterval(tid);const last=S.mocks.slice(-5).reverse();
  view.innerHTML=`<div class="card"><h2>Simulacro aleatorio</h2><p>50 preguntas tomadas del banco (${BANK.length} disponibles), 60 minutos, 2 puntos por acierto, apruebas con 38 aciertos (75%). Incluye 2 lecturas. No hay puntos en contra: responde todo.</p>
- <button class="btn" onclick="startMock()">Comenzar</button> <a class="mut" href="../simulacro.html">(o el simulacro fijo anterior)</a>
+ <button class="btn" onclick="startMock()">Comenzar</button> <a class="mut" href="simulacro.html">(o el simulacro fijo anterior)</a>
  ${last.length?`<h3>Últimos intentos</h3>${last.map(r=>`<div class="mut">${r.d} — ${r.ok}/50 (${r.ok*2} pts)</div>`).join('')}`:''}</div>`}
 function startMock(){
  const groups={};BANK.filter(b=>b.p).forEach(b=>(groups[b.p]=groups[b.p]||[]).push(b));
