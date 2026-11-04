@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Día 1 Ejercicios</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#12263f;--mut:#5b6b80;--pri:#0b5cff;--ok:#1a8f4c;--bad:#c9302c;--line:#dde5ef;--code:#eef3fb}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1722;--card:#17212f;--ink:#e8eef6;--mut:#9aabc0;--pri:#5b9bff;--ok:#4cc27f;--bad:#ff6b66;--line:#2a3a4f;--code:#1f2c3f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px}h1{margin:6px 0}h2{margin:0 0 8px;font-size:20px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
+.nav button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.nav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.rule{border-left:3px solid var(--pri);padding-left:12px}
+.w{background:var(--code);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}.w b{color:var(--ok)}
+.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+.opt{font:inherit;display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.opt:hover{border-color:var(--pri)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.ex{font-size:14px;color:var(--mut);margin-top:4px;display:none}.q.done .ex{display:block}
+.score{font-weight:700;color:var(--pri)}.btn{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+.btn.sec2{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}th{color:var(--mut)}
+.hid .es{visibility:hidden}.hid .es:hover{visibility:visible}
+</style></head><body><div class="wrap">
+<h1>Día 1 · Ejercicios y vocabulario</h1>
+<p style="color:var(--mut)">Cada tema: regla corta → casos resueltos → ejercicios con corrección instantánea. Haz clic en la opción que creas correcta.</p>
+<div class="nav" id="nav"></div><div id="main"></div></div>
+<script>
+const T=[
+{t:"1. Present simple",rule:"Hábitos y hechos. He/she/it + <b>-s</b> (study→studies, watch→watches). Preguntas con <b>do/does</b>, negativas con <b>don't/doesn't</b> + verbo base (sin -s). Frecuencia (always, never...) antes del verbo, después de <i>be</i>.",
+w:[["She ____ (work) in a bank.","<b>works</b> → 3ª persona, +s."],["____ he like pizza?","<b>Does</b> he like → does ya lleva la -s, el verbo va en base."],["They ____ (not/live) here.","<b>don't live</b> → plural + don't."],["He ____ late (never).","He <b>is never</b> late → después de be."]],
+q:[["My brother ____ football every Saturday.",["plays","play","is playing","playing"],"Hábito + he → plays."],
+["____ your parents live in Lima?",["Do","Does","Are","Is"],"'Parents' es plural → Do."],
+["She ____ like spicy food.",["doesn't","don't","isn't","not"],"she + doesn't + base."],
+["Water ____ at 100 degrees.",["boils","boil","is boiling","boiled"],"Hecho científico → present simple."],
+["He ____ late for work. He's always on time.",["is never","never is","does never","isn't never"],"Adverbio de frecuencia después de 'be'."],
+["What time ____ the shop open?",["does","do","is","has"],"the shop = it → does."],
+["My sister ____ hard for her exams.",["studies","studys","studyes","study"],"Consonante + y → -ies."],
+["Where ____ he work?",["does","do","is","has"],"Pregunta con he → does."]]},
+{t:"2. Present continuous y contraste",rule:"<b>am/is/are + -ing</b>: ahora mismo, temporal o plan próximo. Pistas: now, at the moment, Look!, today, this week. <b>Verbos de estado NO van en continuous</b>: know, like, love, want, need, understand, believe, own, prefer.",
+w:[["Look! It ____ (rain).","<b>is raining</b> → 'Look!' = ahora."],["I ____ (not/understand).","<b>don't understand</b> → understand es verbo de estado."],["I usually drink coffee, but today I ____ tea.","<b>am drinking</b> → today = temporal."]],
+q:[["Look! It ____.",["is raining","rains","rain","rained"],"'Look!' → ahora."],
+["I ____ to music right now.",["am listening","listen","listens","listened"],"right now → continuous."],
+["She ____ a car. She prefers the bus.",["doesn't own","isn't owning","don't own","isn't own"],"own = estado → simple."],
+["____ you doing anything this weekend?",["Are","Do","Does","Have"],"Plan próximo en continuous: Are you doing...?"],
+["I usually ____ coffee, but today I ____ tea.",["drink / am drinking","am drinking / drink","drink / drink","drinking / drank"],"usually → simple; today → continuous."],
+["Sorry, I ____ you. Can you repeat?",["don't understand","am not understanding","not understand","doesn't understand"],"understand = estado."],
+["They ____ at the moment because the baby is ill.",["aren't working","don't work","doesn't working","not work"],"at the moment → continuous negativo."],
+["He ____ in London, but this month he ____ in Paris.",["lives / is staying","is living / stays","lives / stays","live / is staying"],"Permanente = simple; temporal = continuous."]]},
+{t:"3. Past simple",rule:"Regulares: <b>-ed</b>. Irregulares: hay que memorizarlos (ver lista de vocabulario). Preguntas con <b>did</b>, negativas con <b>didn't</b> + verbo BASE. Pistas: yesterday, last night, in 2019, two days ago.",
+w:[["We ____ (eat) pizza last night.","<b>ate</b> → irregular."],["____ you (see) the match?","<b>Did</b> you <b>see</b> → después de did, base."],["He ____ (not/come).","<b>didn't come</b> → nunca 'didn't came'."]],
+q:[["We ____ pizza last night.",["ate","eated","have eaten","eat"],"eat → ate."],
+["____ you see the match yesterday?",["Did","Do","Have","Were"],"yesterday → did."],
+["She didn't ____ the answer.",["know","knew","known","knows"],"didn't + base."],
+["I ____ my wallet on the bus two days ago.",["lost","have lost","lose","losed"],"two days ago → past simple. lose → lost."],
+["They ____ in Cusco in 2015.",["lived","live","have lived","are living"],"Fecha pasada → past simple."],
+["He ____ to the party because he was ill.",["didn't come","doesn't come","didn't came","not came"],"didn't + base."],
+["What's the past simple of 'teach'?",["taught","teached","tought","teaches"],"teach → taught."],
+["When ____ you arrive?",["did","do","have","were"],"Pregunta de pasado → did + base."]]},
+{t:"4. Present perfect: for/since/just/already/yet",rule:"<b>have/has + participio</b>. <b>for</b> + duración (for 5 years). <b>since</b> + inicio (since 2019). <b>just</b> = acaba de. <b>already</b> = ya (afirmativa). <b>yet</b> = todavía/ya (negativa y preguntas, al final). <b>ever/never</b> = alguna vez / nunca.",
+w:[["I've lived here ____ 2018.","<b>since</b> → punto de inicio."],["She has worked here ____ five years.","<b>for</b> → duración."],["Have you finished ____?","<b>yet</b> → pregunta, al final."],["I've ____ seen it.","<b>already</b> → afirmativa."]],
+q:[["I've lived here ____ 2018.",["since","for","ago","from"],"2018 = inicio → since."],
+["She has worked here ____ five years.",["for","since","during","ago"],"five years = duración → for."],
+["I've ____ finished my homework. I finished it five minutes ago.",["just","yet","since","for"],"just = acabo de."],
+["Have you done your homework ____?",["yet","already","just","since"],"Pregunta → yet."],
+["I haven't eaten ____.",["yet","already","just","since"],"Negativa → yet."],
+["She's ____ seen that film, so she doesn't want to see it again.",["already","yet","for","ever"],"Afirmativa → already."],
+["____ you ever been to Argentina?",["Have","Did","Do","Are"],"Experiencia de vida → present perfect."],
+["They ____ married for ten years.",["have been","are","were","have being"],"for + duración → have been."],
+["We ____ our exams yet.",["haven't finished","didn't finished","haven't finish","don't finish"],"haven't + participio."],
+["She ____ to Paris three times.",["has been","is been","goes","has go"],"has been to = ha estado (y volvió)."]]},
+{t:"5. Present perfect vs past simple",rule:"<b>Past simple</b>: momento terminado y concreto (yesterday, last week, in 2019, ago, when...?). <b>Present perfect</b>: sin fecha o periodo que aún no termina (ever, never, already, yet, for, since, this week, today).",
+w:[["I ____ her yesterday. (see)","<b>saw</b> → yesterday."],["I ____ her three times this week. (see)","<b>have seen</b> → 'this week' aún no termina."],["When ____ you buy it?","<b>did</b> → 'when' pide past simple."]],
+q:[["I ____ her yesterday.",["saw","have seen","see","was seeing"],"yesterday → past simple."],
+["I ____ her three times this week.",["have seen","saw","see","had seen"],"this week (no terminada) → perfect."],
+["He ____ in 2019.",["moved","has moved","moves","has been moving"],"in 2019 → past simple."],
+["____ you ever eaten sushi?",["Have","Did","Do","Were"],"ever → present perfect."],
+["We ____ to Cusco last summer.",["went","have gone","go","have been going"],"last summer → past simple."],
+["I ____ him two minutes ago.",["saw","have seen","see","was seeing"],"ago → past simple."],
+["Mary ____ lived here since 2020.",["has","did","is","was"],"since → present perfect."],
+["When ____ you buy that bag?",["did","have","do","are"],"When + pasado concreto → did."]]},
+{t:"6. Present perfect continuous",rule:"<b>have/has been + -ing</b>. Enfatiza <b>duración</b> (actividad que empezó antes y continúa o acaba de terminar con resultado visible). El simple enfatiza <b>resultado/cantidad</b>.",
+w:[["I ____ for three hours. (study)","<b>have been studying</b> → duración."],["I ____ three emails. (write)","<b>have written</b> → cantidad = simple."],["How long ____ you ____ English?","<b>have / been learning</b>."]],
+q:[["I ____ for three hours and I'm still not finished.",["have been studying","study","studied","am study"],"Duración hasta ahora."],
+["Her eyes are red. She ____.",["has been crying","cries","cried","is cry"],"Actividad reciente con resultado visible."],
+["How long ____ you ____ English?",["have / been learning","did / learn","do / learn","are / learning"],"How long + perfect continuous."],
+["I ____ three emails this morning.",["have written","have been writing","am writing","writes"],"Cantidad → present perfect simple."],
+["It ____ all day. The streets are wet.",["has been raining","rains","is rained","rained"],"Duración + resultado."],
+["They ____ for you since 9 o'clock.",["have been waiting","are waiting","waited","wait"],"since + continuous."]]},
+{t:"7. Going to y will",rule:"<b>be going to</b>: plan ya decidido o predicción con evidencia (Look at the clouds!). <b>will</b>: decisión espontánea, promesa, oferta, predicción personal (I think...). Negativa: isn't going to / won't.",
+w:[["Look at those clouds! It ____ rain.","<b>is going to</b> → evidencia."],["(Phone rings) I ____ answer it.","<b>'ll</b> → decisión espontánea."],["I've decided: I ____ study medicine.","<b>am going to</b> → decisión ya tomada."]],
+q:[["Look at those black clouds! It ____ rain.",["is going to","will to","shall","is"],"Evidencia → going to."],
+["The phone is ringing. I ____ answer it.",["'ll","'m going to","'m","'d"],"Decisión espontánea → will."],
+["I've decided. I ____ study medicine.",["am going to","will","shall","am"],"Plan decidido → going to."],
+["We ____ visit my grandma tomorrow. We've bought the tickets.",["are going to","will","shall","would"],"Plan preparado → going to."],
+["She ____ come to the party. She told me she's busy.",["isn't going to","doesn't going to","not going to","won't to"],"Negativa de going to."],
+["What ____ you ____ do this weekend?",["are / going to","do / going to","will / going","are / go"],"Pregunta: are you going to...?"],
+["____ he going to apply for the job?",["Is","Does","Will","Has"],"Is + sujeto + going to."],
+["I promise I ____ call you tonight.",["will","am going","would","do"],"Promesa → will."]]},
+{t:"8. Future continuous y future perfect",rule:"<b>Future continuous (will be + -ing)</b>: acción en progreso en un momento futuro (This time tomorrow...). <b>Future perfect (will have + participio)</b>: terminada <i>antes de</i> un momento futuro (by 2030, by the time...).",
+w:[["This time tomorrow I ____ on a beach. (lie)","<b>will be lying</b> → en progreso."],["By 2030 she ____ her studies. (finish)","<b>will have finished</b> → by = para entonces ya terminó."],["I ____ dinner at 8. (have)","<b>will be having</b> → en progreso a las 8."]],
+q:[["This time tomorrow I ____ on a beach.",["will be lying","will lie","lie","will have lain"],"Momento futuro en progreso."],
+["By 2030 she ____ her studies.",["will have finished","will finish","is finishing","finishes"],"By + futuro → future perfect."],
+["Don't call at 8. I ____ dinner.",["will be having","will have","have had","am have"],"A las 8 estará en progreso."],
+["By the time you arrive, we ____.",["will have left","leave","are leaving","left"],"By the time → ya habremos salido."],
+["Next year at this time I ____ in Spain.",["will be living","will live","live","have lived"],"At this time + año próximo → continuous."],
+["By next month, I ____ here for a year.",["will have worked","will be work","will working","have worked"],"By + duración → future perfect."],
+["Will ____ using the car tonight?",["you be","you","be you","you been"],"Will + sujeto + be + -ing."],
+["She won't ____ finished by Friday.",["have","be","has","had"],"won't have + participio."]]},
+{t:"9. Time clauses y probabilidad",rule:"Después de <b>when, as soon as, before, after, until, while, if, unless</b> se usa <b>PRESENTE</b> (nunca will) para hablar del futuro. <b>unless = if...not</b>. Probabilidad: be <b>likely / unlikely to</b> + base; might / could / may + base.",
+w:[["I'll call you when I ____ home. (get)","<b>get</b> → presente, no will."],["Unless you hurry, you'll miss the bus.","= <b>If you don't hurry</b>…"],["It's ____ to snow in Lima in summer.","<b>unlikely</b> → poco probable."]],
+q:[["I'll call you when I ____ home.",["get","will get","am getting","got"],"when + presente."],
+["We won't go out unless it ____.",["stops raining","will stop raining","doesn't stop raining","didn't stop raining"],"unless ya es negativo."],
+["As soon as she ____, we'll start.",["arrives","will arrive","arrived","is arrive"],"as soon as + presente."],
+["Tell him before he ____.",["leaves","will leave","left","leaving"],"before + presente."],
+["She's very ____ to win. She's the best player.",["likely","unlikely","probably","maybe"],"be likely to."],
+["It's ____ to snow in Lima in summer.",["unlikely","likely","going","will"],"unlikely to = improbable."],
+["'Unless you hurry, you'll miss the bus' means:",["If you don't hurry...","If you hurry...","Because you hurry","Although you hurry"],"unless = if not."],
+["It ____ rain later, so take an umbrella.",["might","have to","ought","is"],"might = posible."]]}
+];
+const V=[
+["Verbos irregulares (base · pasado · participio)",[["be","was/were","been","ser/estar"],["become","became","become","convertirse"],["begin","began","begun","empezar"],["break","broke","broken","romper"],["bring","brought","brought","traer"],["build","built","built","construir"],["buy","bought","bought","comprar"],["catch","caught","caught","atrapar"],["choose","chose","chosen","elegir"],["come","came","come","venir"],["do","did","done","hacer"],["drink","drank","drunk","beber"],["drive","drove","driven","conducir"],["eat","ate","eaten","comer"],["fall","fell","fallen","caer"],["feel","felt","felt","sentir"],["find","found","found","encontrar"],["fly","flew","flown","volar"],["forget","forgot","forgotten","olvidar"],["get","got","got","obtener/llegar"],["give","gave","given","dar"],["go","went","gone/been","ir"],["grow","grew","grown","crecer"],["have","had","had","tener"],["hear","heard","heard","oír"],["keep","kept","kept","guardar/mantener"],["know","knew","known","saber/conocer"],["leave","left","left","salir/dejar"],["lose","lost","lost","perder"],["make","made","made","hacer/fabricar"],["meet","met","met","conocer/reunirse"],["pay","paid","paid","pagar"],["read","read","read","leer"],["ride","rode","ridden","montar"],["run","ran","run","correr"],["say","said","said","decir"],["see","saw","seen","ver"],["sell","sold","sold","vender"],["send","sent","sent","enviar"],["sing","sang","sung","cantar"],["sit","sat","sat","sentarse"],["sleep","slept","slept","dormir"],["speak","spoke","spoken","hablar"],["spend","spent","spent","gastar/pasar tiempo"],["swim","swam","swum","nadar"],["take","took","taken","tomar/llevar"],["teach","taught","taught","enseñar"],["tell","told","told","contar/decir"],["think","thought","thought","pensar"],["understand","understood","understood","entender"],["wake","woke","woken","despertar"],["wear","wore","worn","llevar puesto"],["win","won","won","ganar"],["write","wrote","written","escribir"]],4],
+["Expresiones de tiempo por tiempo verbal",[["always, usually, often, sometimes, never","Present simple","siempre, usualmente, a menudo, a veces, nunca"],["every day/week, on Mondays, once a week","Present simple","cada día/semana, los lunes, una vez por semana"],["now, at the moment, right now, today, Look!","Present continuous","ahora, en este momento, hoy"],["yesterday, last night/week/year, in 2019, ago, when?","Past simple","ayer, anoche, la semana pasada, en 2019, hace…, ¿cuándo?"],["ever, never, already, yet, just","Present perfect","alguna vez, nunca, ya, todavía, acabo de"],["for (duración), since (inicio)","Present perfect","por / desde"],["so far, up to now, lately, recently, this week","Present perfect","hasta ahora, últimamente, recientemente, esta semana"],["How long...?","Present perfect (cont.)","¿Cuánto tiempo...?"],["tomorrow, next week, tonight, soon, in a year","Futuro (going to/will)","mañana, la próxima semana, esta noche, pronto"],["by (2030), by the time, by next month","Future perfect","para (2030), para cuando, para el próximo mes"],["this time tomorrow, at 8 tomorrow","Future continuous","mañana a esta hora, mañana a las 8"],["when, as soon as, before, after, until, while, unless","Time clauses (+ presente)","cuando, tan pronto como, antes de, después de, hasta que, mientras, a menos que"]],3],
+["Verbos de estado (no van en continuous)",[["know","","saber/conocer"],["understand","","entender"],["believe","","creer"],["like / love / hate","","gustar / amar / odiar"],["want / need / prefer","","querer / necesitar / preferir"],["own / belong","","poseer / pertenecer"],["seem / mean","","parecer / significar"],["remember / forget","","recordar / olvidar"]],3],
+["Rutina diaria (verbos)",[["wake up","","despertarse"],["get up","","levantarse"],["take a shower","","ducharse"],["brush your teeth","","cepillarse los dientes"],["get dressed","","vestirse"],["have breakfast/lunch/dinner","","desayunar/almorzar/cenar"],["go to work/school","","ir al trabajo/colegio"],["commute","","ir y volver del trabajo"],["start/finish work","","empezar/terminar el trabajo"],["do the housework","","hacer las tareas del hogar"],["go to bed","","irse a la cama"],["fall asleep","","quedarse dormido"]],3],
+["Frecuencia, futuro y probabilidad",[["always (100%)","","siempre"],["usually","","usualmente"],["often","","a menudo"],["sometimes","","a veces"],["rarely / seldom","","rara vez"],["never (0%)","","nunca"],["likely","","probable"],["unlikely","","improbable"],["probably","","probablemente"],["definitely","","definitivamente"],["perhaps / maybe","","quizás"],["might / could","","podría (posibilidad)"],["unless","","a menos que (= if not)"],["as soon as","","tan pronto como"]],3]
+];
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const scores={};
+function secEx(T0,ti){const s=document.createElement('div');s.className='sec';s.id='s'+ti;
+ s.innerHTML=`<div class="card"><h2>${T0.t}</h2><div class="rule">${T0.rule}</div></div>
+ <div class="card"><h2>Casos resueltos</h2>${T0.w.map(([a,b])=>`<div class="w">${a}<br>➜ ${b}</div>`).join('')}</div>
+ <div class="card"><h2>Ejercicios <span class="score" id="sc${ti}"></span></h2><div id="qs${ti}"></div><button class="btn sec2" onclick="build(${ti})">Reiniciar</button></div>`;
+ return s}
+function build(ti){const T0=T[ti];scores[ti]=0;let n=0;const box=document.getElementById('qs'+ti);box.innerHTML='';
+ const upd=()=>document.getElementById('sc'+ti).textContent=`(${scores[ti]}/${T0.q.length})`;upd();
+ T0.q.forEach(([q,o,e],qi)=>{const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<div><b>${qi+1}.</b> ${q}</div>`;
+  sh(o.map((t,i)=>({t,c:i===0}))).forEach(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+   b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');
+    b.classList.add(op.c?'ok':'bad');if(op.c)scores[ti]++;else[...d.querySelectorAll('.opt')].find(x=>x.textContent===o[0]).classList.add('ok');upd()};d.appendChild(b)});
+  const x=document.createElement('div');x.className='ex';x.textContent='💡 '+e;d.appendChild(x);box.appendChild(d)})}
+function secVoc(){const s=document.createElement('div');s.className='sec';s.id='sv';
+ s.innerHTML=`<div class="card"><h2>Vocabulario del Día 1</h2><button class="btn sec2" onclick="document.getElementById('sv').classList.toggle('hid')">Ocultar / mostrar español (autoevaluación)</button> <span style="color:var(--mut);font-size:13px">En modo oculto, pasa el mouse sobre el espacio para ver la respuesta.</span></div>`+
+ V.map(([t,rows,n])=>`<div class="card"><h2>${t}</h2><table>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===r.length-1?'es':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');return s}
+T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=['1 Pres. simple','2 Pres. contin.','3 Past simple','4 PP for/since','5 PP vs PS','6 PP contin.','7 Going to/will','8 Fut. cont./perf.','9 Time clauses'][i];b.onclick=()=>show(i);nav.appendChild(b);main.appendChild(secEx(t,i));build(i)});
+const vb=document.createElement('button');vb.textContent='📚 Vocabulario';vb.onclick=()=>show('v');nav.appendChild(vb);main.appendChild(secVoc());
+function show(i){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.getElementById(i==='v'?'sv':'s'+i).classList.add('on');
+ [...nav.children].forEach((b,k)=>b.classList.toggle('on',(i==='v'?k===T.length:k===i)));scrollTo(0,0)}
+show(0);
+</script></body></html>

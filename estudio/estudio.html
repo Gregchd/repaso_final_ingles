@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio Inglés 14 Días</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#12263f;--mut:#5b6b80;--pri:#0b5cff;--ok:#1a8f4c;--bad:#c9302c;--line:#dde5ef;--code:#eef3fb;--warn:#b57a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1722;--card:#17212f;--ink:#e8eef6;--mut:#9aabc0;--pri:#5b9bff;--ok:#4cc27f;--bad:#ff6b66;--line:#2a3a4f;--code:#1f2c3f;--warn:#e0a100}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:22px;margin:4px 0}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;color:var(--pri);margin:14px 0 4px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+button,.btn{font:inherit;cursor:pointer}
+.nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.nav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:8px 16px}.btn.o{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.mut{color:var(--mut);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mod{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer}.mod:hover{border-color:var(--pri)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px}.tabs button.on{background:var(--pri);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mut)}
+.ex{display:block;background:var(--code);border-radius:6px;padding:4px 10px;margin:4px 0}
+.rule{border-left:3px solid var(--pri);padding-left:12px;margin:8px 0}.warn{border-left:3px solid var(--warn);padding-left:12px;margin:8px 0}
+.w{background:var(--code);border-radius:8px;padding:8px 12px;margin:8px 0}.w b{color:var(--ok)}
+.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}
+.opt{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px}
+.opt:hover{border-color:var(--pri)}.opt.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--card))}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.exp{display:none;font-size:14px;color:var(--mut);margin-top:4px}.q.done .exp{display:block}
+.passage{background:color-mix(in srgb,var(--pri) 7%,var(--card));border-left:3px solid var(--pri);padding:10px 14px;border-radius:6px;margin:6px 0;font-size:15px}
+.score{font-weight:700;color:var(--pri)}.timer{position:sticky;top:46px;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.timer.low{color:var(--bad)}label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.hid .es{visibility:hidden}.hid .es:hover{visibility:visible}
+.big{font-size:42px;font-weight:800}
+</style></head><body><div class="wrap">
+<h1>📘 Plan de estudio · Examen 17 de noviembre</h1>
+<div class="nav" id="nav"></div><div id="view"></div></div>
+
+<script src="data1.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="data4.js"></script><script src="data5.js"></script>
+<script>
+const MODS=(window.MODS||[]).sort((a,b)=>a.n-b.n);
+let S={};try{S=JSON.parse(localStorage.getItem('est2')||'{}')}catch(e){}
+S.best=S.best||{};S.wrong=S.wrong||{};S.days=S.days||{};S.mocks=S.mocks||[];
+const save=()=>{try{localStorage.setItem('est2',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),view=$('#view'),nav=$('#nav');
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const modById=id=>MODS.find(m=>m.id===id);
+// banco de preguntas
+const BANK=[];MODS.forEach(m=>(m.q||[]).forEach((x,i)=>BANK.push({id:m.id+':'+i,mod:m.title,q:x[0],o:x[1],e:x[2],p:x[3]||null})));
+const byId=id=>BANK.find(b=>b.id===id);
+
+const PLAN=[
+["3 nov","Presente (simple/continuo) + estado",["m1"],"Haz todo el módulo 1. Memoriza verbos de estado."],
+["4 nov","Pasado simple + Present perfect",["m2","m3"],"Irregulares (lista) y for/since/just/already/yet."],
+["5 nov","Perfect continuo + Futuros",["m4"],"going to/will/continuous/perfect + time clauses."],
+["6 nov","Pasados narrativos + used to/would",["m5"],"Orden de acciones: past simple / continuous / perfect."],
+["7 nov","Condicionales + wishes/regrets",["m6"],"Escribe de memoria los 4 condicionales."],
+["8 nov","Modales",["m7"],"Deducción (must/might/can't) y obligación."],
+["9 nov","Pasiva + causativa  ⭐ Simulacro 1",["m8"],"Al terminar: Simulacro aleatorio (50 preguntas, 60 min)."],
+["10 nov","Sustantivos, artículos, cuantificadores, pronombres",["m9"],"Contables/incontables y many/much/few/little."],
+["11 nov","Adjetivos y adverbios",["m10"],"Comparativos, superlativos, too/enough/so/such."],
+["12 nov","Relativas + estilo indirecto",["m11"],"Retroceso de tiempos y who/which/whose."],
+["13 nov","Gerundio/infinitivo, tags, linking words",["m12"],"Lista de verbos + ing / to."],
+["14 nov","Phrasal verbs, colocaciones, vocabulario y funciones",["m13","m14"],"Memoriza con español oculto."],
+["15 nov","Lectura + ⭐ Simulacro 2",["m15"],"Practica lectura y haz el simulacro cronometrado."],
+["16 nov","Repaso de errores + Simulacro 3 + dormir temprano",[],"Usa 'Mis errores' y el simulacro. No estudies nada nuevo."]
+];
+function setNav(cur){nav.innerHTML='';[['plan','🗓 Plan'],['temas','📚 Temas'],['vocab','🔤 Vocabulario'],['mock','⏱ Simulacro'],['err','❌ Mis errores']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t+(k==='err'?` (${Object.keys(S.wrong).length})`:'');b.className=cur===k?'on':'';b.onclick=()=>go(k);nav.appendChild(b)})}
+function go(k,arg){S.cur=k=='mod'?'temas':k;setNav(S.cur);scrollTo(0,0);({plan:vPlan,temas:vTemas,vocab:vVocab,mock:vMock,err:vErr,mod:()=>vMod(arg)})[k]()}
+
+function modPct(m){const b=S.best[m.id];return b?Math.round(b*100/m.q.length):0}
+function vPlan(){const done=PLAN.filter((_,i)=>S.days[i]).length;
+ view.innerHTML=`<div class="card"><h2>Plan de 14 días</h2><p class="mut">Examen: 17 de noviembre. Cada día: estudia teoría → casos → ejercicios hasta ≥80% → anota errores. Los fallos se guardan solos en "Mis errores".</p>
+ <div class="bar"><i style="width:${done*100/PLAN.length}%"></i></div><div class="mut">${done}/${PLAN.length} días completados</div></div>`+
+ PLAN.map(([d,t,ms,n],i)=>`<div class="card"><label><input type="checkbox" ${S.days[i]?'checked':''} onchange="S.days[${i}]=this.checked;save();vPlan()"> <b>Día ${i+1} · ${d}</b> — ${t}</label>
+ <div class="mut">${n}</div>${ms.map(id=>{const m=modById(id);return m?`<button class="btn o" style="margin:6px 6px 0 0" onclick="go('mod','${id}')">${m.title} (${modPct(m)}%)</button>`:''}).join('')}
+ ${t.includes('Simulacro')?`<button class="btn" style="margin-top:6px" onclick="go('mock')">Ir al simulacro</button>`:''}</div>`).join('')}
+function vTemas(){view.innerHTML=`<div class="grid">`+MODS.map(m=>`<div class="mod" onclick="go('mod','${m.id}')"><b>${m.title}</b><div class="mut">${m.q.length} ejercicios · mejor: ${modPct(m)}%</div><div class="bar"><i style="width:${modPct(m)}%"></i></div></div>`).join('')+`</div>`}
+
+function vMod(id,tab='t'){const m=modById(id);setNav('temas');
+ const tabs=[['t','Teoría'],['c','Casos resueltos'],['e','Ejercicios']].concat(m.vocab?[['v','Vocabulario']]:[]);
+ view.innerHTML=`<h2>${m.title}</h2><div class="tabs">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="vMod('${id}','${k}')">${n}</button>`).join('')}</div><div id="body"></div>`;
+ const b=$('#body');
+ if(tab==='t')b.innerHTML=`<div class="card">${m.theory}</div>${m.mist?`<div class="card"><h2>⚠️ Errores típicos</h2>${m.mist.map(x=>`<div class="warn">${x}</div>`).join('')}</div>`:''}<button class="btn" onclick="vMod('${id}','c')">Siguiente: casos resueltos →</button>`;
+ if(tab==='c'){b.innerHTML=`<div class="card"><h2>Casos resueltos paso a paso</h2>${m.cases.map(([a,r])=>`<div class="w">${a}<br>➜ ${r}</div>`).join('')}</div><button class="btn" onclick="vMod('${id}','e')">Ir a ejercicios →</button>`}
+ if(tab==='e'){b.innerHTML=`<div class="card"><h2>Ejercicios <span class="score" id="sc"></span></h2><div class="mut">Haz clic en tu respuesta. Las que falles se guardan en “Mis errores”.</div><div id="qs"></div><button class="btn o" onclick="vMod('${id}','e')">Reiniciar (baraja opciones)</button></div>`;
+  runQuiz(BANK.filter(x=>x.id.startsWith(id+':')),$('#qs'),$('#sc'),id)}
+ if(tab==='v')b.innerHTML=vocabHTML(m.vocab,true);
+}
+function qHTML(it,n){return `${it.p?`<div class="passage">${it.p}</div>`:''}<div><b>${n}.</b> ${it.q}</div>`}
+function runQuiz(list,box,sc,modId){let ok=0;sc.textContent=`(0/${list.length})`;box.innerHTML='';
+ shuffleQs(list).forEach((it,n)=>{const d=document.createElement('div');d.className='q';d.innerHTML=qHTML(it,n+1);
+  sh(it.o.map((t,i)=>({t,c:i===0}))).forEach(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+   b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');b.classList.add(op.c?'ok':'bad');
+    if(op.c){ok++;delete S.wrong[it.id]}else{S.wrong[it.id]=1;[...d.querySelectorAll('.opt')].find(x=>x.textContent===it.o[0]).classList.add('ok')}
+    sc.textContent=`(${ok}/${list.length})`;if(modId&&ok>(S.best[modId]||0))S.best[modId]=ok;save();setNav(S.cur||'temas')};d.appendChild(b)});
+  const x=document.createElement('div');x.className='exp';x.textContent='💡 '+it.e;d.appendChild(x);box.appendChild(d)})}
+function shuffleQs(l){return modIdOrder(l)}function modIdOrder(l){return l}
+
+function vErr(){const ids=Object.keys(S.wrong).filter(byId);
+ view.innerHTML=`<div class="card"><h2>Mis errores</h2><p class="mut">${ids.length?'Acierta cada una para quitarla de la lista. Repite hasta que quede vacía.':'¡No tienes errores guardados! Haz ejercicios en los temas o un simulacro.'}</p><span class="score" id="sc"></span><div id="qs"></div></div>`;
+ if(ids.length)runQuiz(sh(ids).map(byId),$('#qs'),$('#sc'))}
+
+function vocabHTML(V,hide){return `<div class="card"><button class="btn o" onclick="this.closest('#body,#view').classList.toggle('hid')">Ocultar/mostrar español (autoevaluación)</button> <span class="mut">Con el español oculto, pasa el mouse para ver.</span></div>`+V.map(([t,rows])=>`<div class="card"><h2>${t}</h2><table>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===r.length-1?'es':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}
+function vVocab(){const all=[];MODS.forEach(m=>m.vocab&&all.push(...m.vocab));view.innerHTML=all.length?vocabHTML(all):'<div class="card">Sin vocabulario.</div>'}
+
+// ---- Simulacro aleatorio ----
+let tid;
+function vMock(){clearInterval(tid);const last=S.mocks.slice(-5).reverse();
+ view.innerHTML=`<div class="card"><h2>Simulacro aleatorio</h2><p>50 preguntas tomadas del banco (${BANK.length} disponibles), 60 minutos, 2 puntos por acierto, apruebas con 38 aciertos (75%). Incluye 2 lecturas. No hay puntos en contra: responde todo.</p>
+ <button class="btn" onclick="startMock()">Comenzar</button> <a class="mut" href="../simulacro.html">(o el simulacro fijo anterior)</a>
+ ${last.length?`<h3>Últimos intentos</h3>${last.map(r=>`<div class="mut">${r.d} — ${r.ok}/50 (${r.ok*2} pts)</div>`).join('')}`:''}</div>`}
+function startMock(){
+ const groups={};BANK.filter(b=>b.p).forEach(b=>(groups[b.p]=groups[b.p]||[]).push(b));
+ const gs=sh(Object.values(groups).filter(g=>g.length>=4)).slice(0,2).flatMap(g=>g.slice(0,4));
+ const rest=sh(BANK.filter(b=>!b.p)).slice(0,50-gs.length);
+ const items=[...rest,...gs].map(it=>({...it,ops:sh(it.o.map((t,i)=>({t,c:i===0})))}));let left=3600,ans={};
+ const paint=()=>{view.innerHTML=`<div class="timer"><span>Responde todas</span><span id="tm"></span></div>`+items.map((it,n)=>`<div class="card q" id="mq${n}">${qHTML(it,n+1)}${it.ops.map((o,i)=>`<button class="opt ${ans[n]===i?'sel':''}" onclick="mAns(${n},${i})">${o.t}</button>`).join('')}</div>`).join('')+`<button class="btn" onclick="if(confirm('¿Entregar examen?'))fin()">Entregar</button>`;tk()};
+ const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const tk=()=>{const t=$('#tm');if(t){t.textContent=fmt(left);t.parentElement.classList.toggle('low',left<300)}};
+ window.mAns=(n,i)=>{ans[n]=i;[...$('#mq'+n).querySelectorAll('.opt')].forEach((b,k)=>b.classList.toggle('sel',k===i))};
+ window.fin=()=>{clearInterval(tid);let ok=0;items.forEach((it,n)=>{const c=ans[n]!=null&&it.ops[ans[n]].c;if(c){ok++;delete S.wrong[it.id]}else S.wrong[it.id]=1});
+  S.mocks.push({d:new Date().toLocaleDateString(),ok});save();setNav('mock');
+  view.innerHTML=`<div class="card"><div class="mut">Resultado</div><div class="big" style="color:var(--${ok>=38?'ok':'bad'})">${ok*2} / 100</div><p>${ok} aciertos · ${ok>=38?'¡Aprobado!':'Faltaron '+(38-ok)+' aciertos para aprobar'}. Tus fallos se agregaron a “Mis errores”.</p><button class="btn" onclick="go('err')">Repasar errores</button> <button class="btn o" onclick="go('mock')">Nuevo simulacro</button></div>`+
+  items.map((it,n)=>{const a=ans[n],c=a!=null&&it.ops[a].c;return `<div class="card q done">${qHTML(it,n+1)}${it.ops.map((o,i)=>`<span class="opt ${o.c?'ok':i===a?'bad':''}">${o.t}</span>`).join('')}<div class="exp">${a==null?'Sin responder. ':''}${c?'✔ ':'✘ '}${it.e} <i>(${it.mod})</i></div></div>`}).join('')};
+ paint();tid=setInterval(()=>{if(--left<=0)fin();else tk()},1000)}
+go('plan');
+</script></body></html>

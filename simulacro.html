@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulacro Examen de Inglés</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#12263f;--mut:#5b6b80;--pri:#0b5cff;--ok:#1a8f4c;--bad:#c9302c;--line:#dde5ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1722;--card:#17212f;--ink:#e8eef6;--mut:#9aabc0;--pri:#5b9bff;--ok:#4cc27f;--bad:#ff6b66;--line:#2a3a4f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+h1{font-size:24px;margin:0 0 8px}button{font:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 18px}
+.btn.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn:disabled{opacity:.4;cursor:default}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}.timer.low{color:var(--bad)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.opt:hover{border-color:var(--pri)}.opt.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,var(--card))}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.grid button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 0;font-size:13px}
+.grid .done{background:color-mix(in srgb,var(--pri) 18%,var(--card))}.grid .cur{outline:2px solid var(--pri)}
+.grid .ok{background:color-mix(in srgb,var(--ok) 25%,var(--card))}.grid .bad{background:color-mix(in srgb,var(--bad) 25%,var(--card))}
+.tag{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.passage{background:color-mix(in srgb,var(--pri) 7%,var(--card));border-left:3px solid var(--pri);padding:10px 14px;border-radius:6px;margin:8px 0;font-size:15px}
+.expl{font-size:14px;color:var(--mut);margin-top:6px}.big{font-size:44px;font-weight:800}
+.row{display:flex;gap:8px;justify-content:space-between;margin-top:12px}.hide{display:none}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const PA="Maria is a nurse who works at a city hospital. She usually starts work at 7 a.m. and finishes at 3 p.m. Every day she cycles to work because she thinks it is cheaper and healthier than taking the bus. Last month she bought a new bike, but someone stole it after only one week. Now she is saving money to buy another one, and this time she is going to buy a strong lock.";
+const PB="Many people think that learning a language is difficult, but experts say that the key is practice. If you study for twenty minutes every day, you will improve faster than if you study for three hours once a week. It is also important to use the language in real situations, for example by watching films or talking to native speakers. Unless you practise regularly, you will forget what you have learned.";
+// El PRIMER distractor-set: la respuesta correcta va SIEMPRE primera; se barajan al cargar.
+const Q=[
+["Gramática","She ____ in a bank.",["works","work","is work","working"],"Present simple, 3ª persona: verbo + -s."],
+["Gramática","____ you like coffee?",["Do","Are","Does","Have"],"Pregunta en present simple con 'you' → Do."],
+["Gramática","Yesterday we ____ to the cinema.",["went","go","goed","have gone"],"Past simple irregular: go → went. 'Yesterday' pide pasado simple."],
+["Gramática","Be quiet! The baby ____ at the moment.",["is sleeping","sleeps","sleep","slept"],"'At the moment' → present continuous."],
+["Gramática","I can't open the door. I ____ my keys.",["have lost","lost","was losing","am losing"],"Resultado presente de una acción pasada → present perfect."],
+["Gramática","I ____ Paris in 2019.",["visited","have visited","visit","was visiting"],"Fecha concreta en el pasado → past simple."],
+["Gramática","We ____ a picnic this weekend. We've already bought the food.",["are going to have","will to have","are going have","have going to"],"Plan decidido → be going to + verbo base."],
+["Gramática","This book isn't yours. It's ____.",["mine","my","me","I"],"Pronombre posesivo: mine."],
+["Gramática","This phone is ____ than that one.",["more expensive","expensiver","most expensive","more expensiver"],"Adjetivos largos: more + adjetivo + than."],
+["Gramática","Mount Everest is ____ mountain in the world.",["the highest","higher","the most high","highest"],"Superlativo corto: the + -est."],
+["Gramática","There isn't ____ milk in the fridge.",["any","some","many","a few"],"Negativa + incontable → any."],
+["Gramática","How ____ people came to the party?",["many","much","a lot","few"],"'People' es contable → how many."],
+["Gramática","She sings ____.",["beautifully","beautiful","beauty","beautifuly"],"Adverbio de modo: beautiful → beautifully."],
+["Gramática","You ____ wear a seatbelt. It's the law.",["must","might","could","would"],"Obligación → must / have to."],
+["Gramática","I'll call you as soon as I ____ home.",["get","will get","am getting","got"],"En cláusulas de tiempo futuro se usa presente: as soon as + present."],
+["Gramática","If it rains tomorrow, we ____ at home.",["will stay","would stay","stay","stayed"],"Primer condicional: If + present, will + verbo."],
+["Gramática","If I ____ rich, I would travel the world.",["were","am","will be","had been"],"Segundo condicional: If + past (were), would + verbo."],
+["Gramática","If she had studied harder, she ____ the exam.",["would have passed","would pass","will pass","had passed"],"Tercer condicional: If + past perfect, would have + participio."],
+["Gramática","By next year, I ____ my degree.",["will have finished","will finish","am finishing","have finished"],"By + tiempo futuro → future perfect."],
+["Gramática","When I arrived, they ____ dinner.",["were having","had","have","are having"],"Acción en progreso en el pasado → past continuous."],
+["Gramática","When we got to the station, the train ____.",["had already left","already left","has left","was leaving"],"Acción anterior a otra en pasado → past perfect."],
+["Gramática","I ____ play football every day when I was a child.",["used to","use to","was used","would to"],"Hábito pasado: used to + verbo base."],
+["Gramática","The Mona Lisa ____ by Leonardo da Vinci.",["was painted","painted","is painting","has painting"],"Voz pasiva en pasado: was/were + participio."],
+["Gramática","I enjoy ____ to music.",["listening","to listen","listen","listened"],"Enjoy + gerundio (-ing)."],
+["Gramática","She decided ____ a new job.",["to look for","looking for","look for","looked for"],"Decide + infinitivo con to."],
+["Gramática","The man ____ lives next door is a doctor.",["who","which","whose","what"],"Relativo para personas como sujeto: who."],
+["Gramática","He said that he ____ tired.",["was","is","will be","has been"],"Estilo indirecto: el presente retrocede a pasado (is → was)."],
+["Gramática","I wish I ____ more free time.",["had","have","would have","will have"],"I wish + past simple para deseos sobre el presente."],
+["Gramática","He's very good at cooking, ____?",["isn't he","doesn't he","is he","hasn't he"],"Question tag: afirmativa → negativa con el mismo auxiliar (is → isn't)."],
+["Gramática","I'm having my car ____ tomorrow.",["repaired","repair","repairing","to repair"],"Causativa: have + objeto + participio."],
+["Gramática","I've been waiting here ____ two hours.",["for","since","during","from"],"For + duración; since + punto de inicio."],
+["Gramática","It was ____ a nice day that we went to the beach.",["such","so","too","very much"],"Such + a + adjetivo + sustantivo (so + adjetivo solo)."],
+["Gramática","You ____ told me earlier! Now it's too late.",["should have","should","must have","would"],"Reproche/arrepentimiento pasado: should have + participio."],
+["Gramática","She isn't answering the phone. She ____ be asleep.",["might","must to","can't to","should to"],"Deducción/posibilidad: might + verbo base."],
+["Vocabulario","'I'm really sorry I'm late.' — '____'",["Don't worry about it.","You're welcome.","Nice to meet you.","I agree."],"Respuesta natural a una disculpa."],
+["Vocabulario","I'd like to ____ in, please. I have a reservation.",["check","look","come","sign up"],"Check in = registrarse en un hotel."],
+["Vocabulario","'Would you like to come to my party on Saturday?' — '____'",["I'd love to, but I have other plans.","Yes, it is.","No, I don't like.","I'm fine, thanks."],"Forma educada de declinar una invitación."],
+["Vocabulario","She never spends money. She's very ____.",["mean","generous","friendly","shy"],"Mean (o stingy) = tacaño. Generous = generoso."],
+["Vocabulario","Could you ____ the TV? It's too loud.",["turn down","turn up","turn into","turn over"],"Turn down = bajar el volumen."],
+["Vocabulario","I have a terrible ____. I need an aspirin.",["headache","earring","backpack","toothpaste"],"Headache = dolor de cabeza."],
+["Vocabulario","'Excuse me, how do I get to the station?' — '____'",["Go straight ahead and turn left at the corner.","It takes two hours to read.","I'm going by bus yesterday.","Yes, I know the station."],"Dar indicaciones: go straight, turn left/right."],
+["Vocabulario","We need to ____ a decision soon.",["make","do","take place","have done"],"Colocación: make a decision."],
+["Lectura","Why does Maria cycle to work?",["Because it is cheaper and healthier.","Because her hospital is far.","Because she has no money for a bus.","Because she likes to be late."],"El texto dice 'cheaper and healthier than taking the bus'.",PA],
+["Lectura","What happened to Maria's new bike?",["Someone stole it.","She sold it.","It broke after a week.","She lost it at the hospital."],"'Someone stole it after only one week'.",PA],
+["Lectura","What is Maria going to do now?",["Buy another bike and a strong lock.","Take the bus every day.","Stop working at the hospital.","Ask the police for money."],"'she is going to buy a strong lock'.",PA],
+["Lectura","What time does Maria finish work?",["At 3 p.m.","At 7 a.m.","At 3 a.m.","At 7 p.m."],"'starts work at 7 a.m. and finishes at 3 p.m.'",PA],
+["Lectura","What is the main idea of the text?",["Regular practice is the best way to learn a language.","Languages are impossible to learn.","You must study three hours a week.","Films are better than books."],"Idea central: la clave es la práctica regular.",PB],
+["Lectura","According to the text, which is better?",["Studying twenty minutes every day.","Studying three hours once a week.","Studying only before an exam.","Studying only with native speakers."],"'twenty minutes every day … improve faster'.",PB],
+["Lectura","'Native speakers' are people who ____.",["speak the language as their first language","are learning the language","teach at universities","live abroad"],"Native speaker = hablante nativo.",PB],
+["Lectura","What will happen if you don't practise regularly?",["You will forget what you have learned.","You will improve faster.","You will watch more films.","You will be a native speaker."],"'Unless you practise regularly, you will forget…'",PB],
+];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let items,ans,cur,left,tid,finished;
+const $=s=>document.querySelector(s),app=$('#app');
+function start(){items=Q.map(([cat,q,o,e,p])=>({cat,q,e,p,o:sh(o.map((t,i)=>({t,c:i===0})))}));ans=Array(items.length).fill(null);cur=0;left=3600;finished=false;
+ clearInterval(tid);tid=setInterval(()=>{if(--left<=0)finish();else tick()},1000);render()}
+function home(){app.innerHTML=`<div class="card"><h1>Simulacro de examen de inglés</h1>
+<p>50 preguntas objetivas · 60 minutos · 2 puntos por respuesta correcta · aprobación: 75% (38 aciertos o más). Sin puntos en contra por error: responde todo.</p>
+<p>Cubre gramática (34), vocabulario y lenguaje funcional (8) y comprensión de lectura (8). Las opciones se barajan en cada intento.</p>
+<button class="btn" onclick="start()">Comenzar</button></div>`}
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function tick(){const t=$('#t');if(t){t.textContent=fmt(left);t.classList.toggle('low',left<300)}}
+function render(){const it=items[cur];
+ app.innerHTML=`<div class="top"><span>Pregunta ${cur+1}/50</span><span class="timer" id="t">${fmt(left)}</span><button class="btn sec" onclick="if(confirm('¿Terminar el examen?'))finish()">Terminar</button></div>
+<div class="card"><div class="tag">${it.cat}</div>${it.p?`<div class="passage">${it.p}</div>`:''}<p><b>${it.q}</b></p>
+${it.o.map((o,i)=>`<button class="opt ${ans[cur]===i?'sel':''}" onclick="pick(${i})">${'ABCD'[i]}. ${o.t}</button>`).join('')}
+<div class="row"><button class="btn sec" ${cur?'':'disabled'} onclick="go(cur-1)">← Anterior</button><button class="btn sec" ${cur<49?'':'disabled'} onclick="go(cur+1)">Siguiente →</button></div></div>
+<div class="card">${grid()}</div>`;tick()}
+function grid(){return `<div class="grid">${items.map((_,i)=>`<button class="${ans[i]!=null?'done':''} ${i===cur?'cur':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div>`}
+function pick(i){ans[cur]=i;render()}function go(i){cur=i;finished?review():render()}
+function finish(){clearInterval(tid);finished=true;const ok=items.filter((it,i)=>ans[i]!=null&&it.o[ans[i]].c).length;
+ const by={};items.forEach((it,i)=>{by[it.cat]??=[0,0];by[it.cat][1]++;if(ans[i]!=null&&it.o[ans[i]].c)by[it.cat][0]++});
+ const pts=ok*2,pass=pts>=75;
+ app.innerHTML=`<div class="card"><div class="tag">Resultado</div><div class="big" style="color:var(--${pass?'ok':'bad'})">${pts} / 100</div>
+<p>${ok} aciertos de 50 · ${pass?'¡Aprobado!':'No alcanzas el 75% (necesitas 38 aciertos)'}</p>
+<ul>${Object.entries(by).map(([k,[a,b]])=>`<li>${k}: ${a}/${b}</li>`).join('')}</ul>
+<button class="btn" onclick="cur=0;review()">Revisar respuestas</button> <button class="btn sec" onclick="start()">Nuevo intento</button></div>`}
+function review(){const it=items[cur],a=ans[cur];
+ app.innerHTML=`<div class="top"><span>Revisión ${cur+1}/50</span><button class="btn sec" onclick="finish()">Resultado</button></div>
+<div class="card"><div class="tag">${it.cat}</div>${it.p?`<div class="passage">${it.p}</div>`:''}<p><b>${it.q}</b></p>
+${it.o.map((o,i)=>`<div class="opt ${o.c?'ok':i===a?'bad':''}">${'ABCD'[i]}. ${o.t}${o.c?' ✔':i===a?' ✘ (tu respuesta)':''}</div>`).join('')}
+<div class="expl">${a==null?'Sin responder. ':''}${it.e}</div>
+<div class="row"><button class="btn sec" ${cur?'':'disabled'} onclick="go(cur-1)">← Anterior</button><button class="btn sec" ${cur<49?'':'disabled'} onclick="go(cur+1)">Siguiente →</button></div></div>
+<div class="card"><div class="grid">${items.map((x,i)=>`<button class="${ans[i]!=null&&x.o[ans[i]].c?'ok':'bad'} ${i===cur?'cur':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div></div>`}
+home();
+</script></body></html>
