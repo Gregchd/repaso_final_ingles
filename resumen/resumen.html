@@ -1,0 +1,164 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Gramática inglesa - estructuras</title>
+<style>
+@page{size:A4;margin:9mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10px/1.35 Arial,Helvetica,sans-serif;color:#111;margin:0}
+h1{font-size:17px;margin:0 0 3px;color:#0b3d91}
+.legend{font-size:9px;margin-bottom:4px}
+.cols{column-count:2;column-gap:9px}
+.card{break-inside:avoid;border:1.5px solid #0b3d91;border-radius:6px;margin:0 0 7px;overflow:hidden}
+.card>h3{margin:0;background:#0b3d91;color:#fff;font-size:11px;padding:3px 7px;display:flex;justify-content:space-between}
+.card>h3 small{font-weight:400;font-size:9px;opacity:.95}
+.body{padding:3px 6px 4px}
+.row{display:flex;gap:4px;align-items:center;margin:2px 0;flex-wrap:wrap}
+.sg{font-weight:700;width:13px;text-align:center;font-size:12px}
+.sg.p{color:#1a8f4c}.sg.n{color:#c9302c}.sg.q{color:#0b5cff}
+.c{display:inline-block;padding:1px 5px;border-radius:4px;font-weight:700;font-size:10px;border:1px solid}
+.c.s{background:#dbeafe;border-color:#3b82f6;color:#1e40af}
+.c.a{background:#ffedd5;border-color:#f97316;color:#9a3412}
+.c.v{background:#dcfce7;border-color:#22c55e;color:#166534}
+.c.o{background:#f3e8ff;border-color:#a855f7;color:#6b21a8}
+.c.x{background:#fef9c3;border-color:#eab308;color:#854d0e}
+.c.n{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.pl{font-weight:700;color:#444}
+.ex{color:#0b5c2e;font-style:italic;margin:1px 0}.ex b{color:#c2410c;font-style:normal}
+.use{margin:1px 0}.use b{color:#0b3d91}
+.sig{margin:1px 0;font-size:9px;color:#555}.sig b{color:#c2410c}
+.warn{background:#fff1f2;border-left:3px solid #c9302c;padding:1px 5px;margin:2px 0;font-size:9.3px}
+table{width:100%;border-collapse:collapse;font-size:9.4px}td,th{border:1px solid #bbb;padding:1.5px 4px;vertical-align:top;text-align:left}
+th{background:#e7eefb}
+.sec{break-after:avoid;font-size:12px;font-weight:700;color:#fff;background:#c2410c;padding:2px 8px;border-radius:4px;margin:6px 0 4px}
+.pb{break-before:page}
+</style></head><body>
+<h1>📘 Gramática inglesa · estructuras y casos (examen)</h1>
+<div class="legend"><b>Colores:</b> [s:Sujeto] [a:Auxiliar] [v:Verbo] [o:Objeto/Resto] [x:Tiempo] — <b>+</b> afirmativa · <b>−</b> negativa · <b>?</b> pregunta</div>
+<div id="out" class="cols"></div>
+<script>
+const T=[
+// [titulo, uso, [[signo, formula]...], ejemplos, señales, aviso]
+["SEC","TIEMPOS VERBALES"],
+["1. PRESENT SIMPLE","hábitos, hechos, horarios",
+ [["p","[s:I/you/we/they] + [v:verbo base] || [s:he/she/it] + [v:verbo + s]"],["n","[s:Sujeto] + [a:don't/doesn't] + [v:verbo base]"],["q","[a:Do/Does] + [s:sujeto] + [v:verbo base] + ?"]],
+ "She <b>works</b> in a bank. · He <b>doesn't like</b> tea. · <b>Does</b> she <b>work</b> here?",
+ "always, usually, often, never, every day, on Mondays","-s: +es tras s,sh,ch,x,o (goes, watches) · y→ies (studies) · have→has. Con does/doesn't el verbo va en BASE."],
+["2. PRESENT CONTINUOUS","ahora, temporal, plan",
+ [["p","[s:Sujeto] + [a:am/is/are] + [v:verbo-ing]"],["n","[s:Sujeto] + [a:am/is/are + not] + [v:verbo-ing]"],["q","[a:Am/Is/Are] + [s:sujeto] + [v:verbo-ing] + ?"]],
+ "I <b>am studying</b>. · They <b>aren't working</b>. · What <b>are</b> you <b>doing</b>?",
+ "now, at the moment, today, Look!, Listen!, tomorrow (plan)","Verbos de estado NO van en -ing: know, like, love, want, need, understand, believe, own, prefer."],
+["3. PAST SIMPLE","acción terminada en el pasado",
+ [["p","[s:Sujeto] + [v:verbo-ed / irregular]"],["n","[s:Sujeto] + [a:didn't] + [v:verbo base]"],["q","[a:Did] + [s:sujeto] + [v:verbo base] + ?"]],
+ "She <b>visited</b> Lima. · I <b>didn't see</b> him. · <b>Did</b> you <b>go</b>?  (be: <b>was/were</b>)",
+ "yesterday, last night/week, ago, in 2019, When…?","Después de did/didn't → BASE (✘ Did you went)."],
+["4. PAST CONTINUOUS","acción en progreso / interrumpida",
+ [["p","[s:Sujeto] + [a:was/were] + [v:verbo-ing]"],["n","[s:Sujeto] + [a:wasn't/weren't] + [v:verbo-ing]"],["q","[a:Was/Were] + [s:sujeto] + [v:verbo-ing] + ?"]],
+ "I <b>was cooking</b> when she <b>called</b>. · While I <b>was reading</b>, he <b>was sleeping</b>.",
+ "while, when, at 8 o'clock yesterday",""],
+["5. PRESENT PERFECT","pasado con conexión al presente",
+ [["p","[s:Sujeto] + [a:have/has] + [v:participio]"],["n","[s:Sujeto] + [a:haven't/hasn't] + [v:participio]"],["q","[a:Have/Has] + [s:sujeto] + [v:participio] + ?"]],
+ "I <b>have lost</b> my keys. · She <b>has lived</b> here <b>for</b> 5 years. · <b>Have</b> you <b>ever been</b> to Peru?",
+ "for (duración) · since (inicio) · just · already · yet · ever · never · so far","Con fecha (yesterday, ago, last week, in 2019) → PAST SIMPLE. been = fue y volvió · gone = está allá."],
+["6. PRESENT PERFECT CONTINUOUS","duración / actividad reciente",
+ [["p","[s:Sujeto] + [a:have/has been] + [v:verbo-ing]"],["q","[a:Have/Has] + [s:sujeto] + [a:been] + [v:verbo-ing] + ?"]],
+ "I <b>have been waiting</b> for 2 hours. · How long <b>have</b> you <b>been learning</b> English?",
+ "for, since, all day, lately","Cantidad/resultado → simple: I've written 3 emails."],
+["7. PAST PERFECT","ocurrió ANTES de otra acción pasada",
+ [["p","[s:Sujeto] + [a:had] + [v:participio]"],["n","[s:Sujeto] + [a:hadn't] + [v:participio]"],["q","[a:Had] + [s:sujeto] + [v:participio] + ?"]],
+ "When we arrived, the film <b>had started</b>. · She was tired because she <b>had been working</b> (had been + -ing).",
+ "before, after, by the time, already, when",""],
+["8. FUTURO: will / going to","",
+ [["p","[s:Sujeto] + [a:will] + [v:base]"],["p","[s:Sujeto] + [a:am/is/are going to] + [v:base]"],["q","[a:Will] + [s:sujeto] + [v:base] + ?"],["q","[a:Is/Are] + [s:sujeto] + [a:going to] + [v:base] + ?"]],
+ "<b>will</b>: decisión del momento, promesa → I'll help you.<br><b>going to</b>: plan / evidencia → It's going to rain.",
+ "tomorrow, next week, soon, tonight","Present continuous = arreglo hecho (I'm meeting Ana at 6). Present simple = horarios (The train leaves at 6)."],
+["9. FUTURE CONTINUOUS / PERFECT","",
+ [["p","[s:Sujeto] + [a:will be] + [v:verbo-ing]  →  en progreso a esa hora"],["p","[s:Sujeto] + [a:will have] + [v:participio]  →  terminada ANTES de"]],
+ "At 8 tomorrow I <b>will be having</b> dinner. · By 2030 I <b>will have finished</b> my degree.",
+ "this time tomorrow · by + fecha · by the time",""],
+["10. TIME CLAUSES (futuro)","",
+ [["p","[x:when / as soon as / before / after / until / unless / if] + [s:sujeto] + [v:PRESENTE] , [a:will] + [v:base]"]],
+ "I'll call you <b>when I get</b> home. · We'll start <b>as soon as she arrives</b>.",
+ "","NUNCA will después de when/as soon as/if. unless = if … not."],
+["11. USED TO / WOULD","hábitos pasados",
+ [["p","[s:Sujeto] + [a:used to] + [v:base]"],["n","[s:Sujeto] + [a:didn't use to] + [v:base]"],["q","[a:Did] + [s:sujeto] + [a:use to] + [v:base] + ?"]],
+ "I <b>used to</b> play football. · We <b>would</b> go to the beach every summer.",
+ "","would solo para acciones repetidas, NO estados. be used to + -ing = estar acostumbrado."],
+["SEC","CONDICIONALES Y WISHES"],
+["12. CONDICIONALES","",
+ [["p","<span class='pl'>Zero:</span> [x:If] + [v:presente] , [v:presente]"],["p","<span class='pl'>1ro:</span> [x:If] + [v:presente] , [a:will] + [v:base]"],["p","<span class='pl'>2do:</span> [x:If] + [v:pasado] , [a:would] + [v:base]"],["p","<span class='pl'>3ro:</span> [x:If] + [a:had] + [v:part.] , [a:would have] + [v:part.]"]],
+ "<b>0:</b> If you heat ice, it melts.<br><b>1:</b> If it rains, we'll stay home.<br><b>2:</b> If I <b>were</b> rich, I would travel.<br><b>3:</b> If she had studied, she would have passed.",
+ "","La parte con if NUNCA lleva will/would. unless = if…not. If I WERE (todos)."],
+["13. WISH / IF ONLY / SHOULD HAVE","",
+ [["p","<span class='pl'>Presente:</span> [s:Sujeto] + [a:wish] + [v:pasado simple]"],["p","<span class='pl'>Pasado:</span> [s:Sujeto] + [a:wish] + [a:had] + [v:participio]"],["p","<span class='pl'>Queja:</span> [s:Sujeto] + [a:wish] + [a:would] + [v:base]"],["p","<span class='pl'>Reproche:</span> [s:Sujeto] + [a:should have] + [v:participio]"]],
+ "I wish I <b>had</b> more time. · I wish I <b>had studied</b>. · You <b>should have told</b> me.",
+ "",""],
+["SEC","MODALES, PASIVA Y CAUSATIVA"],
+["14. MODALES","",
+ [["p","[s:Sujeto] + [a:modal] + [v:verbo base]   (sin -s, sin to)"],["p","Pasado: [s:Sujeto] + [a:modal + have] + [v:participio]"]],
+ "<table><tr><td>Obligación</td><td>must / have to</td></tr><tr><td><b style='color:#c9302c'>Prohibido</b></td><td>mustn't</td></tr><tr><td><b style='color:#c9302c'>No necesario</b></td><td>don't have to</td></tr><tr><td>Consejo</td><td>should / ought to</td></tr><tr><td>Seguro que sí</td><td>must be / must have been</td></tr><tr><td>Quizá</td><td>might / could / may</td></tr><tr><td>Seguro que no</td><td>can't be / can't have</td></tr><tr><td>Habilidad</td><td>can / could / was able to</td></tr></table>",
+ "",""],
+["15. VOZ PASIVA","",
+ [["p","[o:Objeto] + [a:be (mismo tiempo)] + [v:participio] + (by …)"]],
+ "<table><tr><td>Pres. simple</td><td>is/are made</td></tr><tr><td>Past simple</td><td>was/were made</td></tr><tr><td>Pres. continuous</td><td>is/are being made</td></tr><tr><td>Present perfect</td><td>has/have been made</td></tr><tr><td>Future</td><td>will be made</td></tr><tr><td>Modal</td><td>must be made</td></tr></table>Active: They built it. → Passive: It <b>was built</b>.",
+ "",""],
+["16. CAUSATIVA","otro lo hace por ti",
+ [["p","[s:Sujeto] + [a:have/get] + [o:objeto] + [v:participio]"]],
+ "I <b>had</b> my car <b>repaired</b>. · She's <b>getting</b> her hair <b>cut</b>.","",""],
+["SEC","ESTRUCTURAS DE ORACIÓN"],
+["17. ESTILO INDIRECTO","",
+ [["p","[s:Sujeto] + [a:said/told me] + (that) + [v:tiempo RETROCEDE]"],["q","[s:Sujeto] + [a:asked] + [x:if / wh-] + [s:sujeto] + [v:verbo]  (orden afirmativo)"]],
+ "<table><tr><td>present → past</td><td>past/pres. perfect → had + part.</td></tr><tr><td>will → would</td><td>can → could</td></tr></table>now→then · today→that day · tomorrow→the next day · here→there<br>\"I'm tired\" → He said he <b>was</b> tired.<br>\"Do you like it?\" → She asked <b>if</b> I liked it.<br>\"Come\" → He told me <b>to come</b> · \"Don't\" → <b>not to</b> touch.",
+ "","tell + persona · say sin persona."],
+["18. ORACIONES DE RELATIVO","",
+ [["p","[o:Sustantivo] + [a:who/which/that/whose/where] + [v:resto]"]],
+ "<b>who</b> personas · <b>which</b> cosas · <b>that</b> ambos (solo defining) · <b>whose</b> posesión · <b>where</b> lugar<br>Defining: The man <b>who</b> lives next door… · Non-defining (comas, no that): My sister, <b>who</b> lives in Lima, …",
+ "",""],
+["19. GERUNDIO / INFINITIVO","",
+ [["p","[a:enjoy, avoid, finish, mind, suggest, keep, give up] + [v:-ing]"],["p","[a:want, decide, hope, plan, need, promise, manage, afford] + [v:to + base]"],["p","[a:preposición] + [v:-ing]   (good at, look forward to, interested in)"]],
+ "I enjoy <b>listening</b>. · She decided <b>to look</b> for a job. · I'm looking forward to <b>seeing</b> you.<br>stop <b>-ing</b> (dejar de) / stop <b>to</b> (parar para) · forget <b>to</b> (olvidar hacer)",
+ "",""],
+["20. QUESTION TAGS","",
+ [["p","[s:Afirmativa] , [a:aux negativo] + [s:pronombre] ?"],["n","[s:Negativa] , [a:aux afirmativo] + [s:pronombre] ?"]],
+ "You like it, <b>don't you</b>? · She isn't here, <b>is she</b>? · She has never been, <b>has she</b>? · Let's go, <b>shall we</b>?",
+ "",""],
+["SEC","ADJETIVOS, ADVERBIOS Y CUANTIFICADORES"],
+["21. COMPARATIVOS Y SUPERLATIVOS","",
+ [["p","[s:corto] + [v:-er than] · the [v:-est]"],["p","[s:largo] + [a:more] + [v:adj] + than · the [a:most] + [v:adj]"],["p","[a:as] + [v:adj] + [a:as]  ·  not as … as"]],
+ "tall→taller→the tallest · big→bigger · easy→easier · expensive→more expensive→the most expensive<br>good→better→best · bad→worse→worst · far→farther→farthest<br>The <b>more</b> you study, the <b>better</b> your marks.",
+ "",""],
+["22. ADVERBIOS E INTENSIFICADORES","",
+ [["p","[o:adjetivo] + [v:-ly] = adverbio de modo  (good → well)"],["p","[a:too] + adj  ·  adj + [a:enough]  ·  [a:so] + adj  ·  [a:such (a)] + adj + noun"]],
+ "She sings <b>beautifully</b>. · It's <b>too</b> cold. · She isn't old <b>enough</b>. · The film was <b>so</b> boring… · It was <b>such a</b> nice day.",
+ "","fast/hard/late = igual · hardly = apenas · -ed (me siento) / -ing (la cosa)."],
+["23. CUANTIFICADORES Y ARTÍCULOS","",
+ [["p","<table><tr><th>Contables</th><th>Incontables</th></tr><tr><td>many · a few · few</td><td>much · a little · little</td></tr><tr><td colspan='2'>a lot of · some (afirm.) · any (neg./preg.) · enough</td></tr></table>"]],
+ "<b>a few/a little</b> = algunos (positivo) · <b>few/little</b> = casi no (negativo)<br>Incontables: advice, information, news, money, furniture, luggage, homework (✘ an advice)<br><b>a/an</b> primera mención (an hour) · <b>the</b> conocido, único, ríos, superlativos, instrumentos · <b>Ø</b> plurales generales, deportes, comidas",
+ "",""],
+["SEC","PRONOMBRES, IRREGULARES, FUNCIONES"],
+["24. PRONOMBRES","",
+ [["p","<table><tr><th>Sujeto</th><th>Objeto</th><th>Adj.</th><th>Pron.</th><th>Reflex.</th></tr><tr><td>I</td><td>me</td><td>my</td><td>mine</td><td>myself</td></tr><tr><td>you</td><td>you</td><td>your</td><td>yours</td><td>yourself</td></tr><tr><td>he</td><td>him</td><td>his</td><td>his</td><td>himself</td></tr><tr><td>she</td><td>her</td><td>her</td><td>hers</td><td>herself</td></tr><tr><td>it</td><td>it</td><td>its</td><td>—</td><td>itself</td></tr><tr><td>we</td><td>us</td><td>our</td><td>ours</td><td>ourselves</td></tr><tr><td>they</td><td>them</td><td>their</td><td>theirs</td><td>themselves</td></tr></table>"]],
+ "this/these (cerca) · that/those (lejos)","",""],
+["25. VERBOS IRREGULARES (base · past · participio)","",
+ [],
+ "be was/were been · begin began begun · break broke broken · bring brought brought · buy bought bought · choose chose chosen · come came come · do did done · drink drank drunk · drive drove driven · eat ate eaten · fall fell fallen · feel felt felt · find found found · fly flew flown · forget forgot forgotten · get got got · give gave given · go went gone/been · grow grew grown · have had had · hear heard heard · keep kept kept · know knew known · leave left left · lose lost lost · make made made · meet met met · pay paid paid · read read read · ride rode ridden · run ran run · say said said · see saw seen · sell sold sold · send sent sent · sing sang sung · sleep slept slept · speak spoke spoken · spend spent spent · swim swam swum · take took taken · teach taught taught · tell told told · think thought thought · understand understood understood · wake woke woken · wear wore worn · win won won · write wrote written","",""],
+["26. LINKING WORDS Y PHRASAL VERBS","",
+ [["p","[x:although] + [s:cláusula]  ·  [x:despite / in spite of] + [o:noun/-ing]  ·  [x:because] + cláusula · [x:because of] + noun"]],
+ "so (resultado) · however, (contraste) · so that (propósito)<br><b>turn on/off/up/down · look for (buscar) · look after (cuidar) · give up · find out · take off · put off · call off · get on with · come across · break down · fill in · run out of · bring up</b><br>Con pronombre: turn <b>it</b> off (✘ turn off it)<br><b>make</b> a decision/mistake · <b>do</b> homework/housework · <b>take</b> a photo/break · <b>have</b> a shower · pay attention · keep in touch",
+ "",""],
+["27. FRASES FUNCIONALES","pregunta → respuesta",
+ [],
+ "<table><tr><td>I'm sorry I'm late.</td><td>Don't worry about it.</td></tr><tr><td>Thanks a lot.</td><td>You're welcome.</td></tr><tr><td>Would you like to come?</td><td>I'd love to, but I have other plans.</td></tr><tr><td>How about…? / Let's…</td><td>Good idea!</td></tr><tr><td>Could you open the window?</td><td>Sure, no problem.</td></tr><tr><td>I passed my exam!</td><td>Congratulations!</td></tr><tr><td>I have a headache.</td><td>I'm sorry to hear that.</td></tr><tr><td>Do you mind if I…?</td><td>Not at all.</td></tr><tr><td>I can't come tonight.</td><td>What a pity! Maybe next time.</td></tr><tr><td>Can I speak to…?</td><td>Hold on, please.</td></tr></table>Hotel: <b>check in</b> · Shop: <b>try it on</b> · Restaurant: the <b>bill</b>",
+ "",""]
+];
+const chip=s=>s.replace(/\[(\w):([^\]]+)\]/g,'<span class="c $1">$2</span>').replace(/\|\|/g,' <span class="pl">/</span> ');
+let h='';
+for(const [t,u,rows,ex,sig,warn] of T){
+ if(t==='SEC'){h+=`<div class="sec ${u.startsWith('CONDICIONALES')?'pb':''}" style="column-span:all">${u}</div>`;continue}
+ h+=`<div class="card"><h3>${t}<small>${u||''}</small></h3><div class="body">`;
+ for(const [sg,f] of rows)h+=`<div class="row"><span class="sg ${sg}">${sg==='p'?'+':sg==='n'?'−':'?'}</span><span>${chip(f)}</span></div>`;
+ if(ex)h+=`<div class="ex">${ex}</div>`;
+ if(sig)h+=`<div class="sig"><b>Señales:</b> ${sig}</div>`;
+ if(warn)h+=`<div class="warn">⚠ ${warn}</div>`;
+ h+='</div></div>';
+}
+document.getElementById('out').innerHTML=h;
+document.querySelector('.legend').innerHTML=chip(document.querySelector('.legend').innerHTML);
+</script></body></html>

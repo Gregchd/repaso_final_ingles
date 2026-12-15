@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio Inglés 14 Días</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#12263f;--mut:#5b6b80;--pri:#0b5cff;--ok:#1a8f4c;--bad:#c9302c;--line:#dde5ef;--code:#eef3fb;--warn:#b57a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1722;--card:#17212f;--ink:#e8eef6;--mut:#9aabc0;--pri:#5b9bff;--ok:#4cc27f;--bad:#ff6b66;--line:#2a3a4f;--code:#1f2c3f;--warn:#e0a100}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:22px;margin:4px 0}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;color:var(--pri);margin:14px 0 4px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+button,.btn{font:inherit;cursor:pointer}
+.nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.nav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:8px 16px}.btn.o{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.mut{color:var(--mut);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mod{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer}.mod:hover{border-color:var(--pri)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px}.tabs button.on{background:var(--pri);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mut)}
+.ex{display:block;background:var(--code);border-radius:6px;padding:4px 10px;margin:4px 0}
+.rule{border-left:3px solid var(--pri);padding-left:12px;margin:8px 0}.warn{border-left:3px solid var(--warn);padding-left:12px;margin:8px 0}
+.w{background:var(--code);border-radius:8px;padding:8px 12px;margin:8px 0}.w b{color:var(--ok)}
+.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}
+.opt{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px}
+.opt:hover{border-color:var(--pri)}.opt.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--card))}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.exp{display:none;font-size:14px;color:var(--mut);margin-top:4px}.q.done .exp{display:block}
+.passage{background:color-mix(in srgb,var(--pri) 7%,var(--card));border-left:3px solid var(--pri);padding:10px 14px;border-radius:6px;margin:6px 0;font-size:15px}
+.score{font-weight:700;color:var(--pri)}.timer{position:sticky;top:46px;z-index:4;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.timer.low{color:var(--bad)}label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.hid .es{visibility:hidden}.hid .es:hover{visibility:visible}
+.big{font-size:42px;font-weight:800}
+</style></head><body><div class="wrap">
+<h1>📘 Plan de estudio · Examen 17 de noviembre</h1>
+<a class="btn" href="/" style="display:inline-block;text-decoration:none;margin:6px 0">🔥 Repaso final (examen mañana)</a>
+<div class="nav" id="nav"></div><div id="view"></div></div>
+
+<script>
+(window.MODS=window.MODS||[]).push(
+{n:1,id:"m1",title:"1 · Presente simple y continuo",
+theory:`<h2>Present simple</h2>
+<div class="rule"><b>Uso:</b> hábitos, rutinas, hechos permanentes, verdades generales, horarios fijos.</div>
+<table><tr><th>Forma</th><th>Estructura</th><th>Ejemplo</th></tr>
+<tr><td>Afirmativa</td><td>sujeto + verbo (+s con he/she/it)</td><td><span class="ex">She works. They work.</span></td></tr>
+<tr><td>Negativa</td><td>do/does + not + verbo BASE</td><td><span class="ex">He doesn't work. We don't work.</span></td></tr>
+<tr><td>Pregunta</td><td>Do/Does + sujeto + verbo BASE?</td><td><span class="ex">Does she work? Where do you live?</span></td></tr>
+<tr><td>Respuesta corta</td><td>Yes, I do. / No, she doesn't.</td><td><span class="ex">Do you like tea? — Yes, I do.</span></td></tr></table>
+<h3>Ortografía de la 3ª persona (he/she/it)</h3>
+<table><tr><td>Normal: +s</td><td>work → works, play → plays</td></tr>
+<tr><td>Termina en s, sh, ch, x, o: +es</td><td>watch → watches, wash → washes, go → goes, do → does, miss → misses</td></tr>
+<tr><td>Consonante + y: y → ies</td><td>study → studies, carry → carries (pero vocal + y: play → plays)</td></tr>
+<tr><td>Irregular</td><td>have → <b>has</b></td></tr></table>
+<p class="rule">Con <b>does/doesn't</b> la -s ya va en el auxiliar, el verbo va en base: <i>Does she work?</i> (NO <s>Does she works?</s>).</p>
+<h3>Adverbios de frecuencia</h3>
+<p>always (100%) › usually › often › sometimes › rarely/seldom › never (0%). Posición: <b>antes del verbo principal</b>, <b>después de be</b>: <i>She always arrives early. He is never late.</i> Expresiones: every day, once a week, twice a month, on Mondays, in the morning.</p>
+<h2>Present continuous</h2>
+<div class="rule"><b>Uso:</b> (1) acción que ocurre ahora, (2) situación temporal / alrededor de ahora, (3) plan futuro ya organizado, (4) tendencias cambiantes, (5) con "always" para quejarse.</div>
+<table><tr><td>Afirmativa</td><td>am/is/are + verbo-ing</td><td><span class="ex">I'm studying. She is cooking.</span></td></tr>
+<tr><td>Negativa</td><td>am/is/are + not + verbo-ing</td><td><span class="ex">They aren't working.</span></td></tr>
+<tr><td>Pregunta</td><td>Am/Is/Are + sujeto + verbo-ing?</td><td><span class="ex">What are you doing?</span></td></tr></table>
+<h3>Ortografía de -ing</h3>
+<table><tr><td>Normal</td><td>work → working</td></tr><tr><td>Termina en -e: quita e</td><td>make → making, write → writing (excepto be → being, see → seeing)</td></tr>
+<tr><td>CVC (consonante-vocal-consonante) corta: duplica</td><td>run → running, sit → sitting, stop → stopping, swim → swimming</td></tr>
+<tr><td>-ie → -ying</td><td>lie → lying, die → dying</td></tr></table>
+<p><b>Señales:</b> now, right now, at the moment, today, this week, currently, Look!, Listen!, tomorrow (plan).</p>
+<h2>Verbos de estado (NO se usan en continuous)</h2>
+<p>know, understand, believe, remember, forget, like, love, hate, want, need, prefer, own, belong, seem, mean, cost, have (= poseer), hear, see (= ver), smell, taste.</p>
+<table><tr><th>Verbo</th><th>Estado (simple)</th><th>Acción (continuous)</th></tr>
+<tr><td>think</td><td>I think it's a good idea. (opinión)</td><td>I'm thinking about my holiday. (proceso mental)</td></tr>
+<tr><td>have</td><td>She has a car. (posee)</td><td>She's having lunch. (come)  /  having a shower, a party, a good time</td></tr>
+<tr><td>see</td><td>I see what you mean. (entiendo)</td><td>I'm seeing the doctor tomorrow. (cita)</td></tr>
+<tr><td>be</td><td>He is rude. (es así)</td><td>He is being rude today. (se comporta así ahora)</td></tr></table>
+<h2>Contraste: simple vs continuous</h2>
+<table><tr><th>Simple</th><th>Continuous</th></tr>
+<tr><td>She <b>works</b> in a bank. (permanente)</td><td>She <b>is working</b> in a bank this month. (temporal)</td></tr>
+<tr><td>I <b>drink</b> coffee every day.</td><td>I <b>am drinking</b> tea today.</td></tr>
+<tr><td>Water <b>boils</b> at 100°C.</td><td>The water <b>is boiling</b>! (ahora)</td></tr></table>`,
+mist:["<s>She don't like it</s> → She <b>doesn't</b> like it (3ª persona usa doesn't).","<s>Does he likes pizza?</s> → Does he <b>like</b> pizza? (con does, verbo base).","<s>I am knowing the answer</s> → I <b>know</b> the answer (verbo de estado).","<s>He goes never to school</s> → He <b>never goes</b> to school (frecuencia antes del verbo).","<s>I'm having a car</s> → I <b>have</b> a car (have = poseer es estado)."],
+cases:[["She ____ (watch) TV every night.","Hábito + she → <b>watches</b> (termina en -ch → +es)."],["Be quiet! The baby ____ (sleep).","'Be quiet!' = ahora → <b>is sleeping</b>."],["He ____ (not/like) coffee.","he + negativa → <b>doesn't like</b> (sin -s en like)."],["____ you ____ (understand) the lesson?","understand = estado → <b>Do you understand</b> (no 'are you understanding')."],["I ____ (have) dinner now.","have = comer (acción) → <b>am having</b>."],["My sister ____ (live) in Cusco, but this month she ____ (stay) with us.","permanente = simple; temporal = continuous → <b>lives / is staying</b>."],["The shops ____ (open) at 9 every day.","Horario fijo → <b>open</b> (plural, sin -s)."]],
+q:[["My cousin ____ in a hospital.",["works","work","is work","working"],"Hábito/profesión + 3ª persona → works."],
+["He ____ his homework every evening.",["does","do","is do","doing"],"3ª persona de do → does."],
+["She ____ to school by bus.",["goes","go","gos","is go"],"go → goes (termina en -o)."],
+["Tom ____ the dishes after dinner.",["washes","washs","wash","washies"],"-sh → +es."],
+["____ she speak French?",["Does","Do","Is","Has"],"Pregunta en present simple con she → Does."],
+["I ____ understand this exercise.",["don't","doesn't","am not","not"],"I + negativa → don't."],
+["They ____ TV right now.",["are watching","watch","watches","is watching"],"right now → continuous; they → are."],
+["Why ____ you laughing?",["are","do","is","have"],"Continuous: are + you + -ing."],
+["She ____ a lot of friends.",["has","have","is having","haves"],"have (posesión) → estado; she → has."],
+["I ____ this song. It's great.",["love","am loving","loves","do loving"],"love es verbo de estado."],
+["We usually ____ to the cinema on Sundays.",["go","goes","are going","going"],"Hábito + we → go."],
+["He ____ working today. He's on holiday.",["isn't","doesn't","don't","not"],"Continuous negativo: isn't working."],
+["I'm ____ about changing jobs.",["thinking","think","thinks","thought"],"think = proceso mental (continuous) con 'about'."],
+["The sun ____ in the east.",["rises","is rising","rise","rose"],"Hecho natural → present simple."],
+["Listen! Someone ____ at the door.",["is knocking","knocks","knock","knocked"],"Listen! = ahora."],
+["She ____ stays late at the office.",["often","is often","does often","stays often"],"El adverbio va antes del verbo principal: She often stays..."]],
+vocab:[["Rutina diaria",[["wake up","","despertarse"],["get up","","levantarse"],["take a shower","","ducharse"],["brush your teeth","","cepillarse los dientes"],["get dressed","","vestirse"],["have breakfast / lunch / dinner","","desayunar / almorzar / cenar"],["commute","","ir y volver del trabajo"],["start / finish work","","empezar / terminar el trabajo"],["do the housework","","hacer las tareas del hogar"],["go to bed","","irse a la cama"],["fall asleep","","quedarse dormido"],["do the shopping","","hacer las compras"]]],
+["Frecuencia",[["always","100%","siempre"],["usually","~80%","usualmente"],["often","~60%","a menudo"],["sometimes","~40%","a veces"],["rarely / seldom","~10%","rara vez"],["never","0%","nunca"],["once a week","","una vez por semana"],["twice a month","","dos veces al mes"],["every other day","","día por medio"]]]]
+},
+{n:2,id:"m2",title:"2 · Pasado simple",
+theory:`<h2>Past simple</h2>
+<div class="rule"><b>Uso:</b> acciones terminadas en un momento concreto del pasado; secuencias de acciones; hábitos pasados.</div>
+<p><b>Señales:</b> yesterday, last night/week/month/year, in 2019, two days ago, when I was a child, <i>When did...?</i></p>
+<table><tr><th>Forma</th><th>Estructura</th><th>Ejemplo</th></tr>
+<tr><td>Afirmativa</td><td>verbo en pasado (igual para todos los sujetos)</td><td><span class="ex">I visited Lima. She went home.</span></td></tr>
+<tr><td>Negativa</td><td>did not (didn't) + verbo BASE</td><td><span class="ex">He didn't go. We didn't see it.</span></td></tr>
+<tr><td>Pregunta</td><td>Did + sujeto + verbo BASE?</td><td><span class="ex">Did you see it? What did she say?</span></td></tr>
+<tr><td>Respuesta corta</td><td>Yes, I did. / No, we didn't.</td><td></td></tr></table>
+<p class="rule">Con <b>did/didn't</b> el pasado ya está en el auxiliar → el verbo vuelve a <b>base</b>: <i>Did you <b>go</b>?</i> (NO <s>Did you went?</s>).</p>
+<h3>Verbo BE en pasado</h3>
+<p>I/he/she/it → <b>was</b>; we/you/they → <b>were</b>. Sin auxiliar: <i>Was she at home? She wasn't at home. Were they late?</i></p>
+<h3>Regulares: ortografía de -ed</h3>
+<table><tr><td>Normal: +ed</td><td>work → worked, play → played</td></tr>
+<tr><td>Termina en -e: +d</td><td>live → lived, love → loved</td></tr>
+<tr><td>Consonante + y: y → ied</td><td>study → studied, cry → cried (vocal + y: play → played)</td></tr>
+<tr><td>CVC corta: duplica</td><td>stop → stopped, plan → planned</td></tr></table>
+<h3>Pronunciación de -ed</h3>
+<p>/t/ después de sonido sordo (worked, watched) · /d/ después de sonido sonoro (played, lived) · /ɪd/ después de t o d (wanted, needed).</p>
+<h3>Irregulares</h3>
+<p>No hay regla: hay que memorizarlos. Ver pestaña <b>Vocabulario</b> (lista con pasado y participio). Grupos útiles: <b>buy-bought, bring-brought, think-thought, catch-caught, teach-taught</b> (todos -ought/-aught) · <b>sing-sang, drink-drank, swim-swam</b> (i→a) · <b>keep-kept, sleep-slept, feel-felt, leave-left</b> (-pt/-lt).</p>
+<h3>Past simple vs used to</h3>
+<p>Past simple: algo que pasó. <i>used to</i>: hábito/estado pasado que ya no existe (ver módulo 5).</p>`,
+mist:["<s>Did you went?</s> → Did you <b>go</b>?","<s>I didn't saw him</s> → I didn't <b>see</b> him.","<s>She studyed</s> → She <b>studied</b>.","<s>I was go to school</s> → I <b>went</b> to school (was + -ing es continuous, otra cosa).","<s>Yesterday I have seen</s> → Yesterday I <b>saw</b> (con fecha, past simple)."],
+cases:[["Last year we ____ (travel) to Cusco.","last year → <b>travelled/traveled</b>."],["____ you ____ (see) Maria yesterday?","<b>Did you see</b> → did + base."],["I ____ (not/know) the answer.","<b>didn't know</b>."],["She ____ (buy) a new bag two days ago.","'ago' → past simple, buy irregular → <b>bought</b>."],["How much ____ the ticket ____ (cost)?","<b>did / cost</b> → did + base (cost también es base)."],["He ____ (be) tired last night.","<b>was</b> (be sin auxiliar)."]],
+q:[["I ____ my keys yesterday.",["lost","have lost","lose","was losing"],"yesterday → past simple; lose → lost."],
+["She ____ to Mexico in 2018.",["went","has gone","goes","gone"],"in 2018 → past simple; go → went."],
+["____ they win the game?",["Did","Do","Have","Were"],"Pregunta en pasado → Did."],
+["We didn't ____ the film.",["enjoy","enjoyed","enjoys","enjoying"],"didn't + base."],
+["He ____ all night for the exam.",["studied","studyed","studies","studid"],"Consonante + y → ied."],
+["The children ____ in the park all afternoon.",["played","plaied","plays","playd"],"Vocal + y → solo +ed."],
+["I ____ him at the party last night.",["met","meet","meeted","have met"],"meet → met."],
+["How much ____ it cost?",["did","does","do","has"],"Pasado → did + base."],
+["She ____ very happy when she saw the gift.",["was","were","is","been"],"she → was."],
+["____ you at home last night?",["Were","Did","Was","Are"],"be en pasado con you → Were."],
+["He ____ me a letter two weeks ago.",["wrote","writed","written","has written"],"write → wrote."],
+["I ____ nervous before the exam.",["felt","feeled","fell","feel"],"feel → felt."],
+["I ____ the answer, so I stayed silent.",["didn't know","not knew","didn't knew","doesn't know"],"didn't + base."],
+["What's the past simple of 'spend'?",["spent","spended","spenden","spend"],"spend → spent."],
+["Mozart ____ many symphonies.",["composed","composes","has composed","is composing"],"Persona fallecida, pasado terminado → past simple."],
+["When ____ you arrive?",["did","do","have","were"],"When + pasado concreto → did + base."]],
+vocab:[["Verbos irregulares (base · pasado · participio)",[["be","was/were","been","ser/estar"],["become","became","become","convertirse"],["begin","began","begun","empezar"],["bite","bit","bitten","morder"],["blow","blew","blown","soplar"],["break","broke","broken","romper"],["bring","brought","brought","traer"],["build","built","built","construir"],["buy","bought","bought","comprar"],["catch","caught","caught","atrapar"],["choose","chose","chosen","elegir"],["come","came","come","venir"],["cut","cut","cut","cortar"],["do","did","done","hacer"],["draw","drew","drawn","dibujar"],["drink","drank","drunk","beber"],["drive","drove","driven","conducir"],["eat","ate","eaten","comer"],["fall","fell","fallen","caer"],["feel","felt","felt","sentir"],["fight","fought","fought","pelear"],["find","found","found","encontrar"],["fly","flew","flown","volar"],["forget","forgot","forgotten","olvidar"],["get","got","got","obtener/llegar"],["give","gave","given","dar"],["go","went","gone/been","ir"],["grow","grew","grown","crecer"],["hang","hung","hung","colgar"],["have","had","had","tener"],["hear","heard","heard","oír"],["hide","hid","hidden","esconder"],["hit","hit","hit","golpear"],["hold","held","held","sostener"],["hurt","hurt","hurt","lastimar"],["keep","kept","kept","guardar/mantener"],["know","knew","known","saber/conocer"],["lead","led","led","liderar"],["leave","left","left","salir/dejar"],["lend","lent","lent","prestar"],["let","let","let","permitir"],["lose","lost","lost","perder"],["make","made","made","hacer/fabricar"],["mean","meant","meant","significar"],["meet","met","met","conocer/reunirse"],["pay","paid","paid","pagar"],["put","put","put","poner"],["quit","quit","quit","dejar/renunciar"],["read","read","read","leer"],["ride","rode","ridden","montar"],["ring","rang","rung","sonar/llamar"],["rise","rose","risen","subir"],["run","ran","run","correr"],["say","said","said","decir"],["see","saw","seen","ver"],["sell","sold","sold","vender"],["send","sent","sent","enviar"],["set","set","set","colocar/fijar"],["shake","shook","shaken","sacudir"],["shoot","shot","shot","disparar"],["show","showed","shown","mostrar"],["shut","shut","shut","cerrar"],["sing","sang","sung","cantar"],["sit","sat","sat","sentarse"],["sleep","slept","slept","dormir"],["speak","spoke","spoken","hablar"],["spend","spent","spent","gastar/pasar tiempo"],["stand","stood","stood","estar de pie"],["steal","stole","stolen","robar"],["swim","swam","swum","nadar"],["take","took","taken","tomar/llevar"],["teach","taught","taught","enseñar"],["tear","tore","torn","rasgar"],["tell","told","told","contar/decir"],["think","thought","thought","pensar"],["throw","threw","thrown","lanzar"],["understand","understood","understood","entender"],["wake","woke","woken","despertar"],["wear","wore","worn","llevar puesto"],["win","won","won","ganar"],["write","wrote","written","escribir"]]]]
+},
+{n:3,id:"m3",title:"3 · Present perfect",
+theory:`<h2>Present perfect: have/has + participio</h2>
+<table><tr><th>Forma</th><th>Estructura</th><th>Ejemplo</th></tr>
+<tr><td>Afirmativa</td><td>have/has + participio</td><td><span class="ex">I have finished. She has left.</span></td></tr>
+<tr><td>Negativa</td><td>haven't/hasn't + participio</td><td><span class="ex">They haven't arrived.</span></td></tr>
+<tr><td>Pregunta</td><td>Have/Has + sujeto + participio?</td><td><span class="ex">Have you ever been to Peru?</span></td></tr>
+<tr><td>Corta</td><td>Yes, I have. / No, she hasn't.</td><td></td></tr></table>
+<p>Participio: regulares = pasado (-ed); irregulares → ver lista (go → <b>gone/been</b>, see → <b>seen</b>, write → <b>written</b>, eat → <b>eaten</b>).</p>
+<h2>Cuatro usos principales</h2>
+<table><tr><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td>1. Experiencia de vida (sin decir cuándo)</td><td><span class="ex">I've been to Paris twice. Have you ever tried sushi?</span></td></tr>
+<tr><td>2. Resultado presente de una acción pasada</td><td><span class="ex">I've lost my keys (y no las tengo ahora).</span></td></tr>
+<tr><td>3. Situación que empezó y continúa (con for/since)</td><td><span class="ex">She has lived here for ten years.</span></td></tr>
+<tr><td>4. Noticia reciente (just) / periodo no terminado</td><td><span class="ex">I've just heard the news. I've seen him three times this week.</span></td></tr></table>
+<h2>Palabras clave</h2>
+<table><tr><th>Palabra</th><th>Significado y posición</th></tr>
+<tr><td><b>for</b></td><td>+ duración: for two hours, for ages, for a long time</td></tr>
+<tr><td><b>since</b></td><td>+ punto de inicio: since 2019, since Monday, since I was a child</td></tr>
+<tr><td><b>just</b></td><td>acabo de; entre have y participio: <i>I've just finished.</i></td></tr>
+<tr><td><b>already</b></td><td>ya (afirmativa): <i>I've already eaten.</i></td></tr>
+<tr><td><b>yet</b></td><td>todavía/ya (negativa y pregunta), al final: <i>Haven't you finished yet?</i></td></tr>
+<tr><td><b>still</b></td><td>todavía (negativa, antes de haven't): <i>I still haven't finished.</i></td></tr>
+<tr><td><b>ever / never</b></td><td>alguna vez / nunca: <i>Have you ever...? I've never...</i></td></tr>
+<tr><td><b>so far, up to now, lately, recently</b></td><td>hasta ahora, últimamente</td></tr>
+<tr><td><b>How long...?</b></td><td><i>How long have you lived here?</i></td></tr></table>
+<h3>been vs gone</h3>
+<span class="ex">She has <b>been</b> to Paris. (fue y ya volvió)</span><span class="ex">She has <b>gone</b> to Paris. (está allá ahora)</span>
+<h2>Present perfect vs past simple (¡muy frecuente en el examen!)</h2>
+<table><tr><th>Past simple</th><th>Present perfect</th></tr>
+<tr><td>Tiempo terminado y concreto</td><td>Tiempo no mencionado o sin terminar</td></tr>
+<tr><td>yesterday, last week, in 2019, ago, when?</td><td>ever, never, already, yet, just, for, since, this week/today, so far</td></tr>
+<tr><td>I <b>saw</b> him yesterday.</td><td>I <b>have seen</b> him today.</td></tr>
+<tr><td>She <b>lived</b> in Lima for 5 years (ya no vive).</td><td>She <b>has lived</b> in Lima for 5 years (sigue viviendo).</td></tr></table>
+<p class="warn"><b>Regla de oro:</b> si aparece una <b>fecha o "ago / yesterday / last..."</b> → NUNCA present perfect. <i>First time / second time + present perfect:</i> <i>It's the first time I've flown.</i></p>`,
+mist:["<s>I have seen him yesterday</s> → I <b>saw</b> him yesterday.","<s>She has lived here since five years</s> → <b>for</b> five years.","<s>I live here since 2019</s> → I <b>have lived</b> here since 2019.","<s>Did you ever go there?</s> (experiencia) → <b>Have you ever been</b> there?","<s>He has gone to Paris many times</s> → He has <b>been</b> to Paris many times."],
+cases:[["I ____ (live) here ____ 2018.","Situación que continúa + inicio → <b>have lived / since</b>."],["She ____ (work) here ____ five years.","duración → <b>has worked / for</b>."],["____ you ever ____ (be) to Japan?","experiencia → <b>Have you ever been</b>."],["I ____ (see) him last week.","last week = fecha → <b>saw</b>."],["They ____ (not/arrive) ____.","negativa + sin llegar aún → <b>haven't arrived yet</b>."],["It's the first time she ____ (fly).","first time → <b>has flown</b>."]],
+q:[["I have ____ eaten my breakfast.",["already","yet","since","ago"],"Afirmativa → already."],
+["She ____ in Lima since 2015.",["has lived","lived","lives","is living"],"since + continúa → present perfect."],
+["How long ____ you known her?",["have","did","do","are"],"How long + present perfect."],
+["They ____ yet.",["haven't arrived","didn't arrived","hasn't arrive","don't arrive"],"haven't + participio."],
+["It's the first time I ____ sushi.",["have tried","tried","try","am trying"],"first time + present perfect."],
+["I ____ John for ages. Where is he?",["haven't seen","didn't see","don't see","wasn't seeing"],"for ages → hasta ahora → perfect."],
+["I've ____ finished. I finished five minutes ago.",["just","yet","since","ago"],"just = acabo de."],
+["I've never ____ a horse.",["ridden","rode","ride","riding"],"participio de ride → ridden."],
+["My brother ____ to London. He isn't here now.",["has gone","has been","went","goes"],"gone = está allá ahora."],
+["I ____ to London twice. It's a great city.",["have been","have gone","am","went"],"Experiencia → been (fue y volvió)."],
+["I ____ him last week.",["saw","have seen","see","had seen"],"last week → past simple."],
+["Have you ____ the news?",["heard","hear","hearing","heared"],"hear → heard (participio)."],
+["We've known each other ____ we were children.",["since","for","ago","from"],"since + cláusula."],
+["She has been a teacher ____ ten years.",["for","since","ago","during"],"for + duración."],
+["I haven't finished ____. I need more time.",["yet","already","just","ever"],"Negativa → yet."],
+["____ you see the film last night?",["Did","Have","Do","Were"],"last night → past simple."],
+["He ____ a car since last year.",["has had","had","has","is having"],"since + continúa → has had."],
+["She ____ in Cusco for five years, but she moved to Lima last month.",["lived","has lived","lives","was living"],"Ya no vive allá → past simple."]]
+});
+</script>
+<script>
+(window.MODS=window.MODS||[]).push(
+{n:4,id:"m4",title:"4 · Perfect continuo y futuros",
+theory:`<h2>Present perfect continuous: have/has been + -ing</h2>
+<div class="rule"><b>Uso:</b> acción que empezó en el pasado y sigue (o acaba de terminar) con énfasis en la <b>duración</b> o en una actividad con resultado visible.</div>
+<span class="ex">I've been waiting for two hours. (y sigo esperando)</span><span class="ex">Her eyes are red. She's been crying. (acaba de terminar, se ve el resultado)</span><span class="ex">How long have you been learning English?</span>
+<table><tr><th>Continuous</th><th>Simple</th></tr>
+<tr><td>Enfatiza actividad y duración: <i>I've been writing emails all morning.</i></td><td>Enfatiza resultado o cantidad: <i>I've written 12 emails.</i></td></tr>
+<tr><td>Puede ser inacabada</td><td>Suele ser acabada</td></tr></table>
+<p class="warn">Verbos de estado (know, like, have = poseer) NO van en continuous: <i>I've known her for years.</i></p>
+<h2>Formas de futuro</h2>
+<table><tr><th>Forma</th><th>Cuándo</th><th>Ejemplo</th></tr>
+<tr><td><b>will + base</b></td><td>Decisión espontánea, promesa, oferta, predicción (opinión: I think, probably)</td><td><span class="ex">It's cold. I'll close the window. I'll help you. I think it will rain.</span></td></tr>
+<tr><td><b>be going to + base</b></td><td>Plan o intención ya decidida; predicción por evidencia</td><td><span class="ex">I'm going to study medicine. Look at the clouds! It's going to rain.</span></td></tr>
+<tr><td><b>Present continuous</b></td><td>Arreglo personal ya organizado (hora/lugar)</td><td><span class="ex">I'm meeting Ana at 6. (ya quedamos)</span></td></tr>
+<tr><td><b>Present simple</b></td><td>Horarios y calendarios fijos (trenes, clases, películas)</td><td><span class="ex">The train leaves at 6:15. The shop opens at 9.</span></td></tr>
+<tr><td><b>Future continuous</b><br>will be + -ing</td><td>Acción en progreso en un momento futuro; también preguntas educadas</td><td><span class="ex">This time tomorrow I'll be flying to Lima. Will you be using the car tonight?</span></td></tr>
+<tr><td><b>Future perfect</b><br>will have + participio</td><td>Acción ya terminada ANTES de un momento futuro (by, by the time)</td><td><span class="ex">By 2030 I will have finished my degree. By the time you arrive, we'll have left.</span></td></tr>
+<tr><td><b>Future perfect continuous</b><br>will have been + -ing</td><td>Duración hasta un momento futuro</td><td><span class="ex">By June I'll have been working here for 5 years.</span></td></tr></table>
+<h3>Negativas y preguntas</h3>
+<span class="ex">I won't tell anyone. · She isn't going to come. · Will you help me? · Is he going to apply? · What are you going to do?</span>
+<h2>Cláusulas de tiempo futuro (time clauses)</h2>
+<div class="rule">Después de <b>when, as soon as, before, after, until, while, by the time, once, if, unless</b> se usa <b>PRESENTE</b> (simple o perfect), NO will.</div>
+<span class="ex">I'll call you <b>when I get</b> home. (no "when I will get")</span><span class="ex">We'll start <b>as soon as she arrives</b>.</span><span class="ex">Don't leave <b>until I come</b> back.</span><span class="ex"><b>Unless</b> you hurry (= if you don't hurry), you'll miss the bus.</span>
+<h2>Probabilidad futura</h2>
+<table><tr><td>Muy seguro</td><td>will definitely / certainly · is sure to · is certain to</td></tr>
+<tr><td>Probable</td><td>will probably · is likely to · should</td></tr>
+<tr><td>Posible</td><td>may / might / could · perhaps / maybe</td></tr>
+<tr><td>Improbable</td><td>is unlikely to · probably won't · may/might not</td></tr>
+<tr><td>Imposible</td><td>definitely won't · there's no chance</td></tr></table>
+<span class="ex">She is likely to win. (probable) · It's unlikely to rain. (improbable)</span><span class="ex">It might rain later, so take an umbrella.</span>`,
+mist:["<s>I'll call you when I will arrive</s> → when I <b>arrive</b>.","<s>We won't go unless it doesn't stop</s> → unless it <b>stops</b> (unless ya es negativo).","<s>I'm going to answer (teléfono suena)</s> → <b>I'll</b> answer (decisión en el momento).","<s>I'm waiting since two hours</s> → I've been waiting <b>for</b> two hours.","<s>By 2030 I will finish</s> (por mi parte ya terminado) → I'll <b>have finished</b>."],
+cases:[["(El teléfono suena) ¿qué dices?","Decisión espontánea → <b>I'll answer it.</b>"],["'I've decided: I ___ study law.'","Decisión tomada → <b>am going to study</b>."],["Look at that car! It ____ crash!","Evidencia → <b>is going to crash</b>."],["At 8 tomorrow I ____ (watch) the match.","Acción en progreso a una hora futura → <b>will be watching</b>."],["By next June I ____ (finish) my exams.","By + fecha → <b>will have finished</b>."],["I'll text you as soon as I ____ (get) there.","Time clause → <b>get</b>."],["I ____ (study) for 3 hours and I'm still not done.","Duración hasta ahora → <b>have been studying</b>."]],
+q:[["I ____ for three hours and I'm still not finished.",["have been studying","study","studied","am study"],"Duración hasta ahora → present perfect continuous."],
+["Her eyes are red. She ____.",["has been crying","cries","cried","is cry"],"Actividad reciente con resultado visible."],
+["How long ____ you ____ English?",["have / been learning","did / learn","do / learn","are / learn"],"How long + present perfect continuous."],
+["I ____ three emails this morning.",["have written","have been writing","am writing","writes"],"Con cantidad → present perfect simple."],
+["It ____ all day. The streets are wet.",["has been raining","rains","is rained","rained"],"Duración + resultado visible."],
+["They ____ for you since nine o'clock.",["have been waiting","are waiting","waited","wait"],"since + actividad continua."],
+["Look at those black clouds! It ____ rain.",["is going to","will to","shall","is"],"Evidencia → going to."],
+["The phone is ringing. I ____ answer it.",["'ll","'m going to","'m","'d"],"Decisión espontánea → will."],
+["I've decided. I ____ study medicine.",["am going to","will","shall","am"],"Decisión ya tomada → going to."],
+["The train ____ at 6:15 tomorrow.",["leaves","will leaving","is leave","leave"],"Horario → present simple."],
+["I ____ my dentist tomorrow at 5. I've made an appointment.",["am seeing","will see","see","saw"],"Arreglo organizado → present continuous."],
+["This time tomorrow I ____ on a beach.",["will be lying","will lie","lie","will have lain"],"Momento futuro en progreso → future continuous."],
+["By 2030 she ____ her studies.",["will have finished","will finish","is finishing","finishes"],"By + futuro → future perfect."],
+["Don't call at 8. I ____ dinner.",["will be having","will have","have had","am have"],"A las 8 estará en progreso."],
+["I'll call you as soon as I ____ home.",["get","will get","am getting","got"],"as soon as + presente."],
+["We won't go out unless it ____.",["stops raining","will stop raining","doesn't stop raining","didn't stop raining"],"unless ya implica negación."],
+["She's very ____ to win. She's the best player.",["likely","unlikely","probably","maybe"],"be likely to + base."],
+["By the time you arrive, we ____.",["will have left","leave","are leaving","left"],"By the time → future perfect."],
+["It's ____ to snow in Lima in summer.",["unlikely","likely","going","will"],"unlikely to = improbable."],
+["Next year at this time I ____ in Spain.",["will be living","will live","live","have lived"],"At this time + futuro → future continuous."]]
+},
+{n:5,id:"m5",title:"5 · Pasados narrativos, used to y would",
+theory:`<h2>Los cuatro tiempos narrativos</h2>
+<table><tr><th>Tiempo</th><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td>Past simple</td><td>verbo + -ed / irregular</td><td>Acciones principales terminadas, en secuencia</td><td><span class="ex">She opened the door and saw a cat.</span></td></tr>
+<tr><td>Past continuous</td><td>was/were + -ing</td><td>Acción en progreso (fondo/escenario); acción interrumpida; dos acciones simultáneas</td><td><span class="ex">I was cooking when she called. While I was reading, he was sleeping.</span></td></tr>
+<tr><td>Past perfect</td><td>had + participio</td><td>Acción <b>anterior</b> a otra acción pasada</td><td><span class="ex">When we arrived, the film had started.</span></td></tr>
+<tr><td>Past perfect continuous</td><td>had been + -ing</td><td>Duración de una actividad antes de un momento pasado; causa de una situación</td><td><span class="ex">She was tired because she had been working all day.</span></td></tr></table>
+<h3>Cómo decidir</h3>
+<p>1) ¿Hay dos acciones pasadas? La que ocurrió <b>primero</b> → past perfect; la segunda → past simple. 2) ¿Una acción larga interrumpida por una corta? Larga → past continuous; corta → past simple: <i>I was walking when I saw an accident.</i> 3) ¿Qué pasaba "de fondo"? → past continuous: <i>It was raining and the wind was blowing.</i></p>
+<table><tr><th>Conector</th><th>Tiempo típico</th></tr>
+<tr><td><b>when</b></td><td>When I arrived (simple), they were eating (cont.)</td></tr>
+<tr><td><b>while</b></td><td>+ past continuous: While I was sleeping...</td></tr>
+<tr><td><b>as soon as, after, once</b></td><td>After he had finished, he left. (o past simple)</td></tr>
+<tr><td><b>before</b></td><td>Before I left, I had locked the door.</td></tr>
+<tr><td><b>by the time</b></td><td>By the time we got there, the shop had closed.</td></tr>
+<tr><td><b>already, just, never... before</b></td><td>Past perfect: I had never seen snow before that day.</td></tr></table>
+<p class="warn">Past perfect NO es "pasado muy lejano": solo se usa cuando necesitas dejar claro que una acción pasó antes de otra. Si la secuencia ya es obvia, past simple basta.</p>
+<h2>Hábitos pasados: used to y would</h2>
+<table><tr><th>Estructura</th><th>Uso</th></tr>
+<tr><td><b>used to + base</b></td><td>Hábitos y ESTADOS pasados que ya no existen: <i>I used to play football. She used to have long hair. (estado)</i></td></tr>
+<tr><td><b>would + base</b></td><td>Solo ACCIONES repetidas (no estados): <i>Every summer we would go to the beach.</i> ✘ <s>I would have a bike</s></td></tr>
+<tr><td>Negativa / pregunta</td><td><i>I didn't <b>use</b> to like fish. Did you <b>use</b> to live here?</i> (use, sin -d, con did)</td></tr></table>
+<h3>be used to / get used to (¡no confundir!)</h3>
+<span class="ex">I'm used to getting up early. (estoy acostumbrado) → be used to + -ing/sustantivo</span><span class="ex">I'm getting used to the cold. (me estoy acostumbrando)</span><span class="ex">I used to get up late. (antes lo hacía) → used to + base</span>`,
+mist:["<s>When I arrived, the film started</s> (si ya había empezado) → the film <b>had started</b>.","<s>I was having a car</s> → I <b>had</b> / used to have (estado).","<s>I would be shy as a child</s> → I <b>used to be</b> shy (estado, no would).","<s>Did you used to...?</s> → Did you <b>use</b> to...?","<s>I'm used to get up</s> → I'm used to <b>getting</b> up."],
+cases:[["When I got home, my sister ____ (already/cook) dinner.","Cocinó antes de que yo llegara → <b>had already cooked</b>."],["I ____ (walk) in the park when it started to rain.","Acción larga interrumpida → <b>was walking</b>."],["She was tired because she ____ (work) all day.","Duración previa → <b>had been working</b>."],["As a child, I ____ (have) a red bike.","Estado pasado → <b>used to have</b> (no would)."],["Every Sunday we ____ (visit) my grandma.","Acción repetida → <b>would visit</b> o used to visit."],["He ____ (live) in Lima before he moved here.","Antes de otra acción pasada → <b>had lived</b>."]],
+q:[["I was cooking when she ____.",["called","was calling","has called","calls"],"Interrupción corta → past simple."],
+["When we arrived, the film ____.",["had started","started","has started","was starting"],"Ya había empezado antes → past perfect."],
+["While I ____ TV, the lights went out.",["was watching","watched","had watched","watch"],"while + past continuous."],
+["She was tired because she ____ all day.",["had been working","was working","has worked","worked"],"Causa: duración previa → past perfect continuous."],
+["By the time the police arrived, the thief ____.",["had escaped","escaped","has escaped","was escaping"],"By the time → ya había escapado."],
+["I ____ play the guitar when I was young.",["used to","use to","was used","am used to"],"Hábito pasado → used to."],
+["We ____ go to the beach every summer when I was a kid.",["would","will","are used","had"],"Acción repetida pasada → would."],
+["She ____ have a car, but now she takes the bus.",["used to","would","is used to","uses to"],"Estado pasado → used to (no would)."],
+["Did you ____ live in Lima?",["use to","used to","used","would"],"Con did → use to."],
+["I didn't ____ like coffee, but now I love it.",["use to","used to","would","was used"],"didn't use to."],
+["When I got home, my sister had already ____ dinner.",["cooked","cooking","cook","cooks"],"had + participio."],
+["The phone rang while I ____ a shower.",["was taking","took","had taken","am taking"],"Acción en progreso interrumpida."],
+["After he ____ his homework, he went out.",["had finished","has finished","was finishing","finishes"],"Acción anterior → past perfect."],
+["It ____ when we left the house, so we took umbrellas.",["was raining","rained","had rained","has rained"],"Situación de fondo en progreso."],
+["I'm used to ____ up early.",["getting","get","got","to get"],"be used to + -ing."],
+["He ____ English for two years before he moved to London.",["had been studying","has been studying","was study","studies"],"Duración antes de un momento pasado."]]
+},
+{n:6,id:"m6",title:"6 · Condicionales, wishes y regrets",
+theory:`<h2>Los cuatro condicionales</h2>
+<table><tr><th>Tipo</th><th>Estructura</th><th>Significado</th><th>Ejemplo</th></tr>
+<tr><td><b>Zero</b></td><td>If + present, present</td><td>Hechos, verdades, siempre pasa</td><td><span class="ex">If you heat ice, it melts.</span></td></tr>
+<tr><td><b>First</b></td><td>If + present, will + base</td><td>Posible/real en el futuro</td><td><span class="ex">If it rains, we'll stay home.</span></td></tr>
+<tr><td><b>Second</b></td><td>If + past simple, would + base</td><td>Irreal/improbable en presente o futuro</td><td><span class="ex">If I were rich, I would travel the world.</span></td></tr>
+<tr><td><b>Third</b></td><td>If + past perfect, would have + participio</td><td>Irreal en el pasado (ya no se puede cambiar)</td><td><span class="ex">If she had studied, she would have passed.</span></td></tr></table>
+<p class="rule"><b>Truco:</b> la parte con <i>if</i> nunca lleva will/would. If + <b>present</b> → will; If + <b>past</b> → would; If + <b>past perfect</b> → would have.</p>
+<p><b>If I were...</b>: en 2ª condicional se usa <b>were</b> con todos los sujetos (If I were you, I'd study more). El orden puede invertirse: <i>I'd study more if I were you</i> (sin coma).</p>
+<h3>Variantes importantes</h3>
+<table><tr><td><b>unless</b> = if ... not</td><td><i>Unless you hurry, you'll be late.</i> = If you don't hurry...</td></tr>
+<tr><td>Modales en la principal</td><td><i>If you finish early, you can go home. If I had time, I might help.</i></td></tr>
+<tr><td>Imperativo en la principal</td><td><i>If you see her, tell her to call me.</i></td></tr>
+<tr><td>Mixto (pasado → presente)</td><td><i>If I had studied medicine, I would be a doctor now.</i></td></tr>
+<tr><td>as long as / provided that</td><td><i>You can go out as long as you finish your homework.</i></td></tr></table>
+<h2>Wishes y regrets</h2>
+<table><tr><th>Situación</th><th>Estructura</th><th>Ejemplo</th></tr>
+<tr><td>Deseo sobre el PRESENTE (irreal)</td><td>wish + past simple</td><td><span class="ex">I wish I had more free time. I wish I were taller.</span></td></tr>
+<tr><td>Arrepentimiento del PASADO</td><td>wish + past perfect</td><td><span class="ex">I wish I had studied harder. She wishes she hadn't said that.</span></td></tr>
+<tr><td>Queja / deseo de cambio futuro</td><td>wish + would</td><td><span class="ex">I wish it would stop raining. I wish you wouldn't shout.</span></td></tr>
+<tr><td>If only (más enfático)</td><td>mismas estructuras</td><td><span class="ex">If only I were rich! If only I had listened!</span></td></tr>
+<tr><td>Reproche / consejo no seguido</td><td>should have + participio</td><td><span class="ex">You should have told me. I shouldn't have eaten so much.</span></td></tr></table>`,
+mist:["<s>If I will see her, I'll tell her</s> → If I <b>see</b> her...","<s>If I would be rich...</s> → If I <b>were</b> rich...","<s>If she would have studied...</s> → If she <b>had studied</b>...","<s>I wish I would have more time</s> → I wish I <b>had</b> more time.","<s>Unless you don't hurry</s> → Unless you <b>hurry</b>."],
+cases:[["If it ____ (rain) tomorrow, we ____ (stay) at home.","Real futuro → <b>rains / will stay</b>."],["If I ____ (be) you, I ____ (apologise).","Irreal presente → <b>were / would apologise</b>."],["If he ____ (leave) earlier, he ____ (not/miss) the bus.","Irreal pasado → <b>had left / wouldn't have missed</b>."],["I wish I ____ (have) more time.","Deseo presente → <b>had</b>."],["I wish I ____ (study) harder last year.","Arrepentimiento pasado → <b>had studied</b>."],["'Unless you hurry, you'll be late' = ?","<b>If you don't hurry</b>, you'll be late."]],
+q:[["If you heat ice, it ____.",["melts","will melt","would melt","melted"],"Zero conditional: hecho."],
+["If it rains tomorrow, we ____ at home.",["will stay","would stay","stay","stayed"],"First: if + present, will."],
+["If I ____ rich, I would travel the world.",["were","am","will be","had been"],"Second: if + past (were)."],
+["If she had studied harder, she ____ the exam.",["would have passed","would pass","will pass","had passed"],"Third: would have + participio."],
+["What would you do if you ____ a million dollars?",["won","win","will win","would win"],"Second: if + past."],
+["If I ____ you, I'd apologise.",["were","am","will be","would be"],"If I were you."],
+["I'll tell her if I ____ her.",["see","will see","saw","would see"],"First: if + presente."],
+["If he ____ earlier, he wouldn't have missed the bus.",["had left","left","leaves","would leave"],"Third: if + past perfect."],
+["____ you hurry, you'll be late.",["Unless","If not","Whether","Without"],"Unless = if you don't."],
+["If I had known, I ____ you.",["would have told","would tell","will tell","had told"],"Third."],
+["I wish I ____ more free time.",["had","have","would have","will have"],"wish + past (presente irreal)."],
+["I wish I ____ to the party last night.",["had gone","went","would go","go"],"wish + past perfect (pasado)."],
+["If only I ____ taller!",["were","am","will be","would be"],"If only + past."],
+["You ____ told me earlier! Now it's too late.",["should have","should","would","had"],"Reproche: should have + participio."],
+["If you ____ any problems, call me.",["have","will have","had had","would have"],"First: if + presente."],
+["She would be happier if she ____ more friends.",["had","has","would have","have"],"Second: if + past."],
+["She regrets not studying. She wishes she ____ harder.",["had studied","studied","would study","studies"],"Arrepentimiento pasado."],
+["If the weather ____ good, we'll go to the beach.",["is","will be","would be","were"],"First: if + presente."],
+["What ____ if you lost your job?",["would you do","will you do","do you do","did you do"],"Second conditional pregunta."],
+["I would have gone if I ____ invited.",["had been","was","were","would be"],"Third: if + past perfect."]]
+});
+</script>
+<script>
+(window.MODS=window.MODS||[]).push(
+{n:7,id:"m7",title:"7 · Modales",
+theory:`<h2>Reglas generales</h2>
+<p>Los modales (can, could, may, might, must, should, ought to, will, would) van seguidos de <b>verbo en base</b>, sin -s ni to (excepto <i>ought to</i>): <i>She can swim. He must go.</i> Negativa: <i>can't, couldn't, mustn't, shouldn't...</i> Pregunta: invierten el orden: <i>Can you help?</i></p>
+<h2>1. Habilidad</h2>
+<table><tr><td>Presente</td><td>can / can't / be able to: <i>I can swim. She isn't able to come.</i></td></tr>
+<tr><td>Pasado general</td><td>could / couldn't: <i>When I was five, I could swim.</i></td></tr>
+<tr><td>Pasado, logro concreto</td><td>was able to / managed to: <i>Yesterday I was able to finish the report.</i></td></tr>
+<tr><td>Futuro</td><td>will be able to: <i>You'll be able to drive soon.</i></td></tr></table>
+<h2>2. Obligación, prohibición, consejo</h2>
+<table><tr><th>Idea</th><th>Modal</th><th>Ejemplo</th></tr>
+<tr><td>Obligación fuerte</td><td>must / have to</td><td><span class="ex">You must wear a seatbelt. I have to work tomorrow.</span></td></tr>
+<tr><td>Obligación en pasado</td><td>had to</td><td><span class="ex">I had to leave early.</span></td></tr>
+<tr><td>Prohibición</td><td>mustn't / can't / not allowed to</td><td><span class="ex">You mustn't smoke here.</span></td></tr>
+<tr><td><b>Ausencia de obligación</b></td><td>don't have to / needn't</td><td><span class="ex">You don't have to come. (es opcional)</span></td></tr>
+<tr><td>Consejo</td><td>should / ought to / had better</td><td><span class="ex">You should see a doctor. You'd better hurry.</span></td></tr>
+<tr><td>Consejo en pasado (reproche)</td><td>should have + participio</td><td><span class="ex">You should have called me.</span></td></tr></table>
+<p class="warn"><b>mustn't ≠ don't have to.</b> mustn't = prohibido. don't have to = no es necesario.</p>
+<h2>3. Deducción (qué tan seguro estás)</h2>
+<table><tr><th>Seguridad</th><th>Presente</th><th>Pasado (modal + have + participio)</th></tr>
+<tr><td>~95% seguro que sí</td><td>must be</td><td>must have been / must have gone</td></tr>
+<tr><td>50% posible</td><td>might / may / could be</td><td>might have left / could have left</td></tr>
+<tr><td>~95% seguro que no</td><td>can't be</td><td>can't have done / couldn't have done</td></tr></table>
+<span class="ex">He's been working all day. He <b>must be</b> tired.</span><span class="ex">She's only 18. She <b>can't be</b> the manager.</span><span class="ex">I can't find my wallet. I <b>might have left</b> it at the restaurant.</span><span class="ex">The lights are off. They <b>must have gone</b> to bed.</span>
+<p class="warn">Para deducir NO uses <i>mustn't</i>: usa <b>can't</b>. (✘ She mustn't be the manager.)</p>
+<h2>4. Peticiones, permisos, ofrecimientos, sugerencias</h2>
+<table><tr><td>Pedir</td><td>Can/Could/Would you...? <i>Could you open the window? Would you mind opening...?</i></td></tr>
+<tr><td>Permiso</td><td>Can/Could/May I...? <i>May I come in?</i></td></tr>
+<tr><td>Ofrecer</td><td>Shall I...? Can I...? Would you like...? <i>Shall I carry that?</i></td></tr>
+<tr><td>Sugerir</td><td>Shall we...? Why don't we...? Let's... How about + -ing? You could...</td></tr></table>`,
+mist:["<s>She musts go</s> → She <b>must</b> go (sin -s).","<s>You must to go</s> → You must go (sin to).","<s>You mustn't come (no es necesario)</s> → You <b>don't have to</b> come.","<s>She mustn't be rich (deducción)</s> → She <b>can't</b> be rich.","<s>I should went</s> → I <b>should have gone</b> / should go."],
+cases:[["'It's forbidden to park here.' ¿modal?","Prohibición → <b>You mustn't park here.</b>"],["'Come if you want, it's optional.'","Ausencia de obligación → <b>You don't have to come.</b>"],["'She's 18. She ___ be the manager.'","Casi seguro que NO → <b>can't</b>."],["'The lights are on. They ___ at home.'","Casi seguro que SÍ → <b>must be</b>."],["'I ___ have called her. Now she's angry.'","Reproche/arrepentimiento → <b>should have</b>."],["'I don't know where Tom is. He ___ be at the gym.'","Posible → <b>might</b>."]],
+q:[["You ____ wear a seatbelt. It's the law.",["must","might","could","would"],"Obligación legal → must."],
+["You ____ park here. It's forbidden.",["mustn't","don't have to","might not","wouldn't"],"Prohibición → mustn't."],
+["You ____ come with me if you don't want to.",["don't have to","mustn't","can't","shouldn't"],"Ausencia de obligación."],
+["He's been working all day. He ____ be tired.",["must","can't","mustn't","shouldn't"],"Deducción positiva."],
+["She ____ be the manager. She's only 18.",["can't","must","should","might"],"Deducción negativa → can't."],
+["I don't know where Tom is. He ____ be at the gym.",["might","must have","can't","should have"],"Posibilidad."],
+["The lights are off. They ____ gone to bed.",["must have","must","should","can't be"],"Deducción pasada → must have + participio."],
+["I can't find my wallet. I ____ left it at the restaurant.",["might have","might","can","should"],"Posibilidad pasada → might have."],
+["He ____ have stolen it. He was with me all night.",["can't","must","might","should"],"Deducción negativa pasada → can't have."],
+["You look tired. You ____ go to bed early.",["should","could have","mustn't","would"],"Consejo → should."],
+["When I was five, I ____ swim.",["could","can","might","must"],"Habilidad pasada → could."],
+["Yesterday I ____ finish the report in time.",["was able to","can","could be","am able to"],"Logro concreto pasado → was able to."],
+["____ you help me with this, please?",["Could","Must","Might","Have"],"Petición educada → Could you...?"],
+["You ____ to see a doctor. Your cough is terrible.",["ought","must","can","should to"],"ought to + base."],
+["I ____ have told her. Now she's angry.",["shouldn't","mustn't","can't","won't"],"Arrepentimiento: shouldn't have."],
+["Do we ____ bring our passports?",["have to","must to","should to","need"],"Do we have to...?"],
+["Students ____ use phones during the exam.",["aren't allowed to","needn't","don't must","not can"],"Prohibición formal."],
+["She ____ be at home. The lights are on.",["must","can't","mustn't","has"],"Deducción positiva."]]
+},
+{n:8,id:"m8",title:"8 · Voz pasiva y causativa",
+theory:`<h2>Voz pasiva</h2>
+<div class="rule"><b>Estructura:</b> sujeto + <b>be</b> (en el tiempo del verbo activo) + <b>participio</b> (+ by + agente, si importa).</div>
+<table><tr><th>Tiempo</th><th>Activa</th><th>Pasiva</th></tr>
+<tr><td>Present simple</td><td>They speak English here.</td><td>English <b>is spoken</b> here.</td></tr>
+<tr><td>Present continuous</td><td>They are building a hospital.</td><td>A hospital <b>is being built</b>.</td></tr>
+<tr><td>Past simple</td><td>Leonardo painted it.</td><td>It <b>was painted</b> by Leonardo.</td></tr>
+<tr><td>Past continuous</td><td>They were repairing the road.</td><td>The road <b>was being repaired</b>.</td></tr>
+<tr><td>Present perfect</td><td>Someone has cleaned the room.</td><td>The room <b>has been cleaned</b>.</td></tr>
+<tr><td>Past perfect</td><td>They had finished the work.</td><td>The work <b>had been finished</b>.</td></tr>
+<tr><td>Future (will)</td><td>They will build a bridge.</td><td>A bridge <b>will be built</b>.</td></tr>
+<tr><td>Modal</td><td>You must sign the form.</td><td>The form <b>must be signed</b>.</td></tr>
+<tr><td>Infinitivo / gerundio</td><td>I want them to invite me. / I hate being told what to do.</td><td>I want <b>to be invited</b>. / I hate <b>being told</b>.</td></tr></table>
+<h3>Cómo convertir (3 pasos)</h3>
+<p>1) El objeto de la activa pasa a ser el sujeto. 2) Pon "be" en el mismo tiempo que el verbo original. 3) Verbo principal en participio; el sujeto original (si importa) va con <i>by</i>.</p>
+<span class="ex">Active: Someone <b>stole</b> my bike. → Passive: My bike <b>was stolen</b>.</span>
+<h3>¿Cuándo se usa?</h3>
+<p>Cuando no importa quién hace la acción, no se sabe o es obvio: <i>My wallet was stolen. English is spoken here. The thief was arrested.</i> En noticias, instrucciones, textos formales y científicos.</p>
+<h3>Con dos objetos</h3>
+<span class="ex">They gave <b>me</b> a book. → <b>I was given</b> a book. / A book was given to me.</span>
+<h2>Causativa: have / get + objeto + participio</h2>
+<div class="rule">Otra persona hace la acción POR ti (servicios). <b>have/get + cosa + participio</b>.</div>
+<span class="ex">I had my car repaired. (alguien lo reparó)</span><span class="ex">She's getting her hair cut tomorrow.</span><span class="ex">We're going to have the house painted.</span><span class="ex">I need to get my passport renewed.</span>
+<p class="warn">Compara: <i>I repaired my car</i> (yo mismo). <i>I had my car repaired</i> (otro). También puede significar algo malo que te pasó: <i>He had his wallet stolen.</i></p>`,
+mist:["<s>The bike was stole</s> → The bike was <b>stolen</b> (participio).","<s>The bridge will build next year</s> → will <b>be built</b>.","<s>I had repaired my car</s> (por otro) → I had my car <b>repaired</b>.","<s>English speaks here</s> → English <b>is spoken</b> here.","<s>The room has cleaned</s> → has <b>been</b> cleaned."],
+cases:[["Active: 'They built this house in 1990.'","Pasiva: <b>This house was built in 1990.</b> (past simple → was/were + participio)"],["Active: 'Someone has cleaned the room.'","<b>The room has been cleaned.</b> (has + been + participio)"],["'The bridge ____ (build) next year.'","Futuro pasivo → <b>will be built</b>."],["'I ____ my car ____ (repair) last week.' (un mecánico)","Causativa → <b>had / repaired</b>."],["'A new hospital ____ (build) at the moment.'","Presente continuo pasivo → <b>is being built</b>."],["'The documents must ____ (sign) today.'","Modal + be + participio → <b>be signed</b>."]],
+q:[["The Mona Lisa ____ by Leonardo da Vinci.",["was painted","painted","is painting","has painting"],"Past simple pasiva."],
+["English ____ in many countries.",["is spoken","speaks","is speaking","spoken"],"Present simple pasiva."],
+["The bridge ____ next year.",["will be built","will build","is building","will be build"],"Futuro pasivo."],
+["My bike ____ yesterday.",["was stolen","stole","has stolen","was stole"],"Pasado pasivo; steal → stolen."],
+["The room has already ____ cleaned.",["been","be","being","was"],"Present perfect pasivo: has been + participio."],
+["These cars ____ in Japan.",["are made","make","are making","made"],"Present simple pasiva."],
+["The documents must ____ today.",["be signed","sign","signed","be signing"],"Modal + be + participio."],
+["I ____ my car repaired last week.",["had","did","made","was"],"Causativa: had + objeto + participio."],
+["She is getting her hair ____ tomorrow.",["cut","cutting","to cut","cuts"],"get + objeto + participio."],
+["I ____ by a dog when I was a child.",["was bitten","bitten","was biting","bit"],"bite → bitten."],
+["A new hospital ____ at the moment.",["is being built","is building","is built","builds"],"Presente continuo pasivo."],
+["Yesterday he ____ to the party.",["wasn't invited","didn't invited","isn't invited","hasn't invite"],"Pasado pasivo negativo."],
+["The thief ____ by the police.",["was arrested","arrested","was arrest","has arrest"],"Past simple pasivo."],
+["We had our house ____ last month.",["painted","paint","painting","to paint"],"Causativa + participio."],
+["Is English ____ in your country?",["spoken","speaking","speak","speaks"],"Pregunta pasiva: Is + participio."],
+["The letter ____ yet.",["hasn't been sent","hasn't sent","didn't be sent","isn't send"],"Present perfect pasivo negativo."],
+["This house ____ in 1990.",["was built","built","is built","has built"],"Fecha pasada → was built."]]
+},
+{n:9,id:"m9",title:"9 · Sustantivos, artículos, cuantificadores y pronombres",
+theory:`<h2>Sustantivos</h2>
+<table><tr><th>Plural</th><th>Regla</th></tr>
+<tr><td>Normal</td><td>+s: book → books</td></tr><tr><td>-s, -sh, -ch, -x, -o</td><td>+es: box → boxes, watch → watches, tomato → tomatoes</td></tr>
+<tr><td>consonante + y</td><td>ies: city → cities (vocal+y: boy → boys)</td></tr>
+<tr><td>-f / -fe</td><td>ves: knife → knives, leaf → leaves</td></tr>
+<tr><td>Irregulares</td><td>man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth, mouse → mice</td></tr></table>
+<h3>Contables vs incontables</h3>
+<p>Contables: se cuentan (a book, two books). Incontables: no tienen plural ni "a/an": <b>water, money, information, advice, news, furniture, luggage, bread, homework, traffic, weather, music, rice, hair</b>. Para contarlos: <i>a piece of advice, a glass of water, a slice of bread</i>.</p>
+<span class="ex">✘ an advice / informations / luggages → ✔ some advice / some information / my luggage</span>
+<h3>Posesivo</h3>
+<table><tr><td>singular + 's</td><td>Maria's book, the dog's tail</td></tr><tr><td>plural en -s + '</td><td>the girls' room, my parents' house</td></tr><tr><td>plural irregular + 's</td><td>the children's toys, men's clothes</td></tr><tr><td>cosas</td><td>the door of the car (of)</td></tr></table>
+<h3>Sustantivos compuestos</h3><p>toothbrush, bus stop, traffic jam, post office, living room, headache, sunglasses, football, mother-in-law, swimming pool.</p>
+<h2>Cuantificadores</h2>
+<table><tr><th>Con contables</th><th>Con incontables</th><th>Con ambos</th></tr>
+<tr><td>many, a few, few, several, (how) many</td><td>much, a little, little, (how) much</td><td>some, any, a lot of / lots of, plenty of, enough, no, all</td></tr></table>
+<table><tr><td><b>some</b></td><td>afirmativas y ofrecimientos: I have some friends. Would you like some tea?</td></tr>
+<tr><td><b>any</b></td><td>negativas y preguntas: I don't have any money. Is there any milk?</td></tr>
+<tr><td><b>many / much</b></td><td>sobre todo en negativas y preguntas: How many people? I don't have much time. (en afirmativa: a lot of)</td></tr>
+<tr><td><b>a few / a little</b></td><td>= algunos, un poco (suficiente, positivo)</td></tr>
+<tr><td><b>few / little</b></td><td>= pocos, casi nada (negativo): I have few friends, so I feel lonely.</td></tr></table>
+<h2>Artículos</h2>
+<table><tr><th>a / an</th><th>the</th><th>Sin artículo (Ø)</th></tr>
+<tr><td>Primera mención, singular contable, "uno cualquiera". <i>a</i> + sonido consonante (a university, a European), <i>an</i> + sonido vocal (an hour, an apple)</td>
+<td>Algo ya mencionado o conocido; único (the sun, the moon); superlativos (the best); ríos, mares, océanos, cordilleras (the Nile, the Pacific, the Andes); países en plural/con República (the USA, the UK); instrumentos (play the guitar)</td>
+<td>Plurales e incontables en general (I like music); idiomas, deportes, comidas (play tennis, have lunch); la mayoría de países y ciudades; go to school/bed/work/church (uso habitual); next week, by bus</td></tr></table>
+<span class="ex">I saw <b>a</b> dog. <b>The</b> dog was big. · She's <b>an</b> engineer. · <b>The</b> Nile is the longest river.</span>
+<h2>Pronombres y determinantes</h2>
+<table><tr><th>Sujeto</th><th>Objeto</th><th>Adj. posesivo</th><th>Pron. posesivo</th><th>Reflexivo</th></tr>
+<tr><td>I</td><td>me</td><td>my</td><td>mine</td><td>myself</td></tr><tr><td>you</td><td>you</td><td>your</td><td>yours</td><td>yourself</td></tr>
+<tr><td>he</td><td>him</td><td>his</td><td>his</td><td>himself</td></tr><tr><td>she</td><td>her</td><td>her</td><td>hers</td><td>herself</td></tr>
+<tr><td>it</td><td>it</td><td>its</td><td>—</td><td>itself</td></tr><tr><td>we</td><td>us</td><td>our</td><td>ours</td><td>ourselves</td></tr>
+<tr><td>you (pl)</td><td>you</td><td>your</td><td>yours</td><td>yourselves</td></tr><tr><td>they</td><td>them</td><td>their</td><td>theirs</td><td>themselves</td></tr></table>
+<p><b>Demostrativos:</b> this (singular, cerca) · these (plural, cerca) · that (singular, lejos) · those (plural, lejos).</p>
+<p>Sujeto: <i>She</i> called. Objeto (después de verbo/preposición): <i>I called her. Give it to him.</i> Posesivo + sustantivo: <i>my book</i>. Pronombre posesivo solo: <i>It's mine.</i></p>`,
+mist:["<s>an advice</s> → <b>a piece of advice / some advice</b>.","<s>I have many money</s> → I have <b>much / a lot of</b> money.","<s>Give it to I</s> → Give it to <b>me</b>.","<s>It's my</s> → It's <b>mine</b>.","<s>the girl's room (varias niñas)</s> → the <b>girls'</b> room."],
+cases:[["'There isn't ___ milk.' (some/any)","Negativa + incontable → <b>any</b>."],["'How ___ people came?' (many/much)","people es contable → <b>many</b>."],["'I have ___ friends here, so I feel lonely.' (few/a few)","Sentido negativo → <b>few</b>."],["'She's ___ engineer.'","Sonido vocal → <b>an</b>."],["'___ Nile is the longest river.'","Río → <b>The</b>."],["'This book isn't yours. It's ___.'","Pronombre posesivo → <b>mine</b>."]],
+q:[["There isn't ____ milk in the fridge.",["any","some","many","a few"],"Negativa + incontable → any."],
+["How ____ people came to the party?",["many","much","a lot","few"],"people contable → many."],
+["How ____ money do you have?",["much","many","few","a few"],"money incontable → much."],
+["I have ____ friends in this city, so I feel lonely.",["few","a few","little","a little"],"Sentido negativo + contable → few."],
+["Can I have ____ water, please?",["a little","a few","many","few"],"water incontable → a little."],
+["She gave me ____ useful advice.",["some","an","a","many"],"advice es incontable."],
+["I need ____ information about the course.",["some","an","a","many"],"information es incontable."],
+["There are ____ chairs in the room.",["a lot of","much","a little","any"],"Afirmativa + contable plural."],
+["I don't have ____ time.",["much","many","a few","few"],"Negativa + incontable → much."],
+["____ Nile is the longest river in Africa.",["The","A","An","No article"],"Ríos llevan the."],
+["She is ____ engineer.",["an","a","the","no article"],"engineer empieza con sonido vocal."],
+["She plays ____ guitar very well.",["the","a","an","no article"],"Instrumentos → the."],
+["This book isn't yours. It's ____.",["mine","my","me","I"],"Pronombre posesivo."],
+["Can you give ____ the salt, please?",["me","I","my","mine"],"Pronombre objeto."],
+["Maria and I are friends. ____ live together.",["We","Us","Our","Ours"],"Pronombre sujeto."],
+["That isn't their car. ____ is the blue one.",["Theirs","Their","They","Them"],"Pronombre posesivo."],
+["She hurt ____ when she fell.",["herself","her","she","hers"],"Reflexivo."],
+["These are the ____ books.",["students'","student's","students","studentes'"],"Plural + apóstrofo."],
+["We waited at the bus ____ for twenty minutes.",["stop","stand","place","halt"],"Compuesto: bus stop."],
+["Look at ____ beautiful flowers over there!",["those","that","this","a"],"Plural lejos → those."],
+["I don't have ____ homework today.",["any","a","many","an"],"homework es incontable; negativa → any."],
+["He is ____ honest man.",["an","a","the","no article"],"honest empieza con sonido vocal (h muda)."]]
+});
+</script>
+<script>
+(window.MODS=window.MODS||[]).push(
+{n:10,id:"m10",title:"10 · Adjetivos y adverbios",
+theory:`<h2>Comparativos y superlativos</h2>
+<table><tr><th>Tipo</th><th>Adjetivo</th><th>Comparativo (+ than)</th><th>Superlativo (the ...)</th></tr>
+<tr><td>1 sílaba</td><td>tall</td><td>taller</td><td>the tallest</td></tr>
+<tr><td>1 sílaba, CVC: duplica</td><td>big / hot</td><td>bigger / hotter</td><td>the biggest / the hottest</td></tr>
+<tr><td>Termina en -e</td><td>nice</td><td>nicer</td><td>the nicest</td></tr>
+<tr><td>2 sílabas en -y: y → i</td><td>easy / happy</td><td>easier / happier</td><td>the easiest / the happiest</td></tr>
+<tr><td>2+ sílabas</td><td>expensive / interesting</td><td>more expensive</td><td>the most expensive</td></tr>
+<tr><td><b>Irregulares</b></td><td>good<br>bad<br>far<br>little<br>much/many</td><td>better<br>worse<br>farther/further<br>less<br>more</td><td>the best<br>the worst<br>the farthest/furthest<br>the least<br>the most</td></tr></table>
+<span class="ex">This phone is <b>more expensive than</b> that one. · Everest is <b>the highest</b> mountain in the world.</span>
+<h3>Otras comparaciones</h3>
+<table><tr><td>igualdad</td><td>as + adj + as: <i>She is as tall as me.</i></td></tr>
+<tr><td>desigualdad</td><td>not as + adj + as: <i>This car isn't as fast as that one.</i></td></tr>
+<tr><td>cuanto más... más...</td><td>the + comparativo, the + comparativo: <i>The more you study, the better your marks.</i></td></tr>
+<tr><td>gradual</td><td>comparativo and comparativo: <i>It's getting colder and colder.</i></td></tr></table>
+<h2>Adjetivos -ed / -ing</h2>
+<p><b>-ing</b> describe la cosa/persona que causa: <i>The film was boring.</i> <b>-ed</b> describe cómo se siente alguien: <i>I was bored.</i> (interesting/interested, exciting/excited, tiring/tired, surprising/surprised, confusing/confused)</p>
+<h2>Adverbios de modo</h2>
+<p>Normalmente adjetivo + <b>-ly</b>: quick → quickly, careful → carefully, quiet → quietly, easy → easily, beautiful → beautifully. Describen cómo se hace la acción: <i>She sings beautifully.</i></p>
+<table><tr><th>Adjetivo</th><th>Adverbio</th></tr>
+<tr><td>good</td><td><b>well</b> (She speaks English well.)</td></tr>
+<tr><td>fast / hard / late / early</td><td>igual: <b>fast / hard / late / early</b> (He works hard.)</td></tr>
+<tr><td colspan="2"><b>hardly</b> = apenas (I hardly know him). <b>lately</b> = últimamente. Son distintos de hard / late.</td></tr></table>
+<h2>Intensificadores</h2>
+<table><tr><th>Palabra</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td><b>too</b></td><td>demasiado (negativo, problema)</td><td><span class="ex">It's too cold to swim.</span></td></tr>
+<tr><td><b>enough</b></td><td>suficiente; va DESPUÉS del adjetivo, ANTES del sustantivo</td><td><span class="ex">She isn't old enough to drive. We have enough food.</span></td></tr>
+<tr><td><b>so</b></td><td>so + adjetivo/adverbio</td><td><span class="ex">The film was so boring that I fell asleep.</span></td></tr>
+<tr><td><b>such</b></td><td>such (a/an) + (adjetivo) + sustantivo</td><td><span class="ex">It was such a nice day. They are such nice people.</span></td></tr>
+<tr><td>very / really / extremely</td><td>refuerzan sin sentido negativo</td><td><span class="ex">It's very cold.</span></td></tr></table>
+<h2>Prefijos de adjetivos (negativos)</h2>
+<table><tr><td>un-</td><td>unhappy, unfriendly, unusual, unlucky, unable</td></tr><tr><td>in- / im- / il- / ir-</td><td>incorrect, impossible, impatient, illegal, irregular, irresponsible</td></tr><tr><td>dis-</td><td>dishonest, disagreeable</td></tr></table>
+<p>Orden de adjetivos (opinión → tamaño → edad → color → origen → material): <i>a beautiful big old red Italian wooden table</i>.</p>`,
+mist:["<s>more big</s> → <b>bigger</b>.","<s>the most good</s> → the <b>best</b>.","<s>She sings beautiful</s> → <b>beautifully</b>.","<s>enough old</s> → old <b>enough</b>.","<s>so a nice day</s> → <b>such a</b> nice day.","<s>I'm boring</s> (me aburro) → I'm <b>bored</b>."],
+cases:[["'This phone is ___ than that one.' (expensive)","2+ sílabas → <b>more expensive</b>."],["'Everest is ___ mountain.' (high)","Superlativo corto → <b>the highest</b>."],["'It was ___ a nice day that we went out.'","such + a + adj + sustantivo → <b>such</b>."],["'The film was ___ boring that I slept.'","so + adjetivo → <b>so</b>."],["'She isn't ___ old to drive.'","enough va después del adjetivo → <b>old enough</b>."],["'She sings ___.' (beautiful)","adverbio → <b>beautifully</b>."]],
+q:[["This phone is ____ than that one.",["more expensive","expensiver","most expensive","more expensiver"],"Adjetivo largo → more + adj."],
+["Mount Everest is ____ mountain in the world.",["the highest","higher","the most high","highest"],"Superlativo corto."],
+["She sings ____.",["beautifully","beautiful","beauty","beautifuly"],"adjetivo → adverbio -ly."],
+["He drives very ____.",["fast","fastly","fasting","faster"],"fast es adjetivo y adverbio."],
+["She speaks English ____ than me.",["better","more good","gooder","best"],"Comparativo irregular de well/good."],
+["My car is not as ____ as yours.",["fast","faster","fastest","fastly"],"as + adjetivo (base) + as."],
+["It's ____ cold to go out. Let's stay home.",["too","enough","so","very much"],"too = demasiado (problema)."],
+["She isn't old ____ to drive.",["enough","too","so","such"],"adjetivo + enough."],
+["It was ____ a nice day that we went to the beach.",["such","so","too","very much"],"such + a + adjetivo + sustantivo."],
+["The film was ____ boring that I fell asleep.",["so","such","too","enough"],"so + adjetivo."],
+["This is the ____ book I've ever read.",["best","better","good","most good"],"Superlativo de good."],
+["The weather today is ____ than yesterday.",["worse","more bad","worst","badder"],"Comparativo irregular de bad."],
+["He's the ____ student in the class.",["most intelligent","more intelligent","intelligentest","most intelligenter"],"Superlativo largo."],
+["The ____ you study, the better your marks.",["more","most","much","many"],"the more..., the better..."],
+["He is ____ because he lost his job.",["unhappy","dishappy","inhappy","nonhappy"],"Prefijo un- con happy."],
+["It's ____ to learn a language in a month.",["impossible","unpossible","dispossible","inpossible"],"im- antes de p."],
+["She walked ____ down the stairs so as not to wake the baby.",["quietly","quiet","quietness","more quiet"],"Adverbio de modo."],
+["He works ____. He never rests.",["hard","hardly","hardness","heavy"],"hard = mucho; hardly = apenas."],
+["The lesson was so ____ that I fell asleep.",["boring","bored","bore","boredom"],"-ing describe la cosa."],
+["I'm very ____ in history.",["interested","interesting","interest","interests"],"-ed describe cómo se siente la persona."]]
+},
+{n:11,id:"m11",title:"11 · Relativas y estilo indirecto",
+theory:`<h2>Oraciones de relativo</h2>
+<table><tr><th>Pronombre</th><th>Se refiere a</th><th>Ejemplo</th></tr>
+<tr><td><b>who</b></td><td>personas</td><td><span class="ex">The man who lives next door is a doctor.</span></td></tr>
+<tr><td><b>which</b></td><td>cosas / animales</td><td><span class="ex">The book which I bought is great.</span></td></tr>
+<tr><td><b>that</b></td><td>personas o cosas (solo defining)</td><td><span class="ex">The car that I want is red.</span></td></tr>
+<tr><td><b>whose</b></td><td>posesión</td><td><span class="ex">That's the girl whose brother is a footballer.</span></td></tr>
+<tr><td><b>where</b></td><td>lugares</td><td><span class="ex">This is the restaurant where we met.</span></td></tr>
+<tr><td><b>when</b></td><td>tiempo</td><td><span class="ex">I remember the day when we met.</span></td></tr></table>
+<h3>Defining vs non-defining</h3>
+<table><tr><th>Defining (identifica, sin comas)</th><th>Non-defining (información extra, entre comas)</th></tr>
+<tr><td>The woman who lives next door is a nurse. (¿cuál mujer? la que vive al lado)</td><td>My sister, who lives in Lima, is a nurse. (ya sé quién es; dato extra)</td></tr>
+<tr><td>Se puede usar <b>that</b>. Se puede omitir el pronombre si es objeto: <i>The book (that) I bought.</i></td><td><b>NO</b> se usa that. NO se puede omitir.</td></tr></table>
+<span class="ex">Lima, <b>which</b> is the capital of Peru, is very big. (✘ that)</span>
+<h2>Estilo indirecto (reported speech)</h2>
+<p>Se "retrocede" un tiempo verbal cuando el verbo introductorio está en pasado (said, told, asked):</p>
+<table><tr><th>Directo</th><th>Indirecto</th></tr>
+<tr><td>Present simple: "I like it."</td><td>Past simple: He said he <b>liked</b> it.</td></tr>
+<tr><td>Present continuous: "I'm working."</td><td>Past continuous: She said she <b>was working</b>.</td></tr>
+<tr><td>Past simple: "I saw him."</td><td>Past perfect: He said he <b>had seen</b> him.</td></tr>
+<tr><td>Present perfect: "I have finished."</td><td>Past perfect: She said she <b>had finished</b>.</td></tr>
+<tr><td>will: "I will help."</td><td>would: He said he <b>would</b> help.</td></tr>
+<tr><td>can: "I can swim."</td><td>could: She said she <b>could</b> swim.</td></tr>
+<tr><td>must / have to</td><td>had to</td></tr></table>
+<h3>Cambios de tiempo y lugar</h3>
+<p>now → then · today → that day · tonight → that night · yesterday → the day before / the previous day · tomorrow → the next day / the following day · last week → the week before · next week → the following week · ago → before · here → there · this → that.  Pronombres cambian según quien habla (I → he/she).</p>
+<h3>Preguntas y órdenes</h3>
+<table><tr><td>Yes/No</td><td>"Do you like it?" → She asked <b>if/whether</b> I liked it. (orden afirmativo, sin do)</td></tr>
+<tr><td>Wh-</td><td>"Where do you live?" → He asked me where I <b>lived</b>. (no "where did I live")</td></tr>
+<tr><td>Orden</td><td>"Come here." → He told me <b>to come</b> there. "Don't touch it." → She told me <b>not to</b> touch it.</td></tr>
+<tr><td>Petición</td><td>"Could you help me?" → She asked me <b>to help</b> her.</td></tr></table>
+<h3>Verbos de reporte</h3>
+<p><b>say</b> (sin objeto: He said that...) · <b>tell</b> (con objeto: He told me that...) · ask, explain, promise, warn, suggest, admit, deny, complain, advise, remind, invite, offer, refuse.</p>
+<span class="ex">He promised to call. · She admitted breaking it. · He suggested going out. · They warned me not to go.</span>`,
+mist:["<s>He said me that</s> → He <b>told me</b> that / He <b>said</b> that.","<s>She asked me where did I live</s> → where I <b>lived</b>.","<s>My sister, that lives in Lima</s> → <b>who</b> (non-defining no admite that).","<s>He told me don't go</s> → He told me <b>not to</b> go.","<s>The man which lives</s> → The man <b>who</b> lives."],
+cases:[["'I'm tired,' he said. → He said he ____.","Retroceso → <b>was tired</b>."],["'I will help you,' she said. → She said she ____ help me.","will → <b>would</b>."],["'Do you like it?' she asked. → She asked me ____.","<b>if I liked it</b> (sin do, orden afirmativo)."],["'Come here,' he said to me. → He told me ____.","<b>to come there</b>."],["'I've finished,' she said. → She said she ____ finished.","present perfect → <b>had</b> finished."],["That's the girl ____ brother is a footballer.","Posesión → <b>whose</b>."]],
+q:[["The man ____ lives next door is a doctor.",["who","which","whose","what"],"Persona → who."],
+["The book ____ I bought yesterday is great.",["which","who","whose","where"],"Cosa → which."],
+["That's the girl ____ brother is a footballer.",["whose","who","which","her"],"Posesión → whose."],
+["This is the restaurant ____ we had our first date.",["where","which","who","whose"],"Lugar → where."],
+["My sister, ____ lives in Lima, is a nurse.",["who","that","which","whose"],"Non-defining: no se usa that."],
+["Lima, ____ is the capital of Peru, is very big.",["which","that","who","where"],"Non-defining + cosa → which."],
+["He said that he ____ tired.",["was","is","will be","has been"],"Retroceso: is → was."],
+["She said, 'I will help you.' → She said she ____ help me.",["would","will","can't","shall"],"will → would."],
+["He said, 'I'm working.' → He said he ____ working.",["was","is","will be","has been"],"Present continuous → past continuous."],
+["'Do you like it?' she asked. → She asked me ____ I liked it.",["if","that","what","do"],"Yes/No → if/whether."],
+["'Come here,' he said. → He told me ____ there.",["to come","come","that I come","coming"],"told + to + base."],
+["'Where do you live?' → He asked me where I ____.",["lived","did I live","do I live","am I living"],"Orden afirmativo + retroceso."],
+["'I have finished,' she said. → She said she ____ finished.",["had","has","have","was"],"Present perfect → past perfect."],
+["'I can swim,' he said. → He said he ____ swim.",["could","can't","would be","is able"],"can → could."],
+["'Don't touch it,' she said. → She told me ____ touch it.",["not to","to don't","don't","no to"],"Imperativo negativo → not to."],
+["'Tomorrow' in reported speech becomes ____.",["the next day","yesterday","today","the day before"],"tomorrow → the next day."],
+["He asked me what time ____.",["it was","was it","is it","did it be"],"Orden afirmativo."],
+["She ____ me that the meeting was cancelled.",["told","said","spoke","talked"],"tell + persona."],
+["He ____ that he was tired.",["said","told","spoke","talked"],"say sin objeto de persona."]]
+},
+{n:12,id:"m12",title:"12 · Gerundio, infinitivo, tags y linking words",
+theory:`<h2>Gerundio (-ing) vs infinitivo (to + base)</h2>
+<table><tr><th>Después de...</th><th>Verbos</th></tr>
+<tr><td><b>Verbo + -ing</b></td><td>enjoy, avoid, finish, mind, keep, suggest, give up, admit, deny, imagine, consider, practise, miss, risk, can't help, can't stand</td></tr>
+<tr><td><b>Verbo + to + base</b></td><td>want, decide, hope, plan, need, promise, learn, manage, refuse, agree, afford, expect, would like, offer, seem, pretend, fail, arrange</td></tr>
+<tr><td><b>Preposición + -ing</b></td><td>good at drawing · look forward to seeing · interested in learning · before leaving · instead of going · thanks for helping</td></tr>
+<tr><td><b>Verbo + objeto + to + base</b></td><td>want/ask/tell/advise/allow/invite + someone + to do: <i>She told me to wait.</i></td></tr>
+<tr><td><b>Modal + base (sin to)</b></td><td>can, must, should, would... · also: let me go, make him do</td></tr>
+<tr><td>Ambos, MISMO sentido</td><td>like, love, hate, prefer, start, begin, continue: <i>I like swimming / to swim.</i></td></tr>
+<tr><td>Ambos, DISTINTO sentido</td><td><b>stop</b> doing (dejar de) vs stop to do (parar para) · <b>remember/forget</b> doing (recordar haberlo hecho) vs to do (acordarse de hacer) · <b>try</b> doing (probar) vs try to do (intentar)</td></tr></table>
+<span class="ex">I stopped smoking. (lo dejé) · I stopped to smoke. (paré para fumar)</span><span class="ex">I forgot to lock the door. (olvidé cerrar) · I'll never forget meeting her. (recuerdo)</span>
+<p>El gerundio también funciona como sujeto: <i>Swimming is good for you.</i> Infinitivo de propósito: <i>I went to the shop to buy bread.</i></p>
+<h2>Question tags</h2>
+<div class="rule">Afirmativa → tag <b>negativa</b>. Negativa → tag <b>afirmativa</b>. Mismo auxiliar y sujeto (pronombre).</div>
+<table><tr><td>You like it, <b>don't you</b>?</td><td>(present simple → do/does)</td></tr>
+<tr><td>She isn't here, <b>is she</b>?</td><td>(be → is/are)</td></tr>
+<tr><td>You didn't call her, <b>did you</b>?</td><td>(past simple → did)</td></tr>
+<tr><td>She has never been to Peru, <b>has she</b>?</td><td>(never ya es negativo → tag afirmativa)</td></tr>
+<tr><td>He can swim, <b>can't he</b>?</td><td>(modal)</td></tr>
+<tr><td>Let's go out, <b>shall we</b>?</td><td>(Let's → shall we) · I'm late, <b>aren't I</b>? · Open the door, <b>will you</b>?</td></tr></table>
+<h2>Linking words (conectores)</h2>
+<table><tr><th>Función</th><th>Conectores</th><th>Ejemplo</th></tr>
+<tr><td>Causa</td><td>because (+ cláusula), because of (+ sustantivo/-ing), since, as</td><td><span class="ex">He stayed home because he was ill. / because of the rain.</span></td></tr>
+<tr><td>Resultado</td><td>so, therefore, as a result</td><td><span class="ex">She studied hard, so she passed.</span></td></tr>
+<tr><td>Contraste</td><td>but, however, although/even though (+ cláusula), despite/in spite of (+ sustantivo/-ing), while, whereas</td><td><span class="ex">Although it was cold, he wore a T-shirt. / Despite the rain, we went out. / It was cold. However, he wore a T-shirt.</span></td></tr>
+<tr><td>Adición</td><td>and, also, too, as well, moreover, in addition, besides</td><td><span class="ex">She's smart. Moreover, she works hard.</span></td></tr>
+<tr><td>Propósito</td><td>to, in order to, so as to, so that</td><td><span class="ex">I took a map so that I wouldn't get lost.</span></td></tr>
+<tr><td>Orden / secuencia</td><td>first, then, after that, finally, at last, in the end</td><td></td></tr>
+<tr><td>Ejemplo / conclusión</td><td>for example, such as, in conclusion, to sum up</td><td></td></tr></table>
+<p class="warn"><b>Although</b> + cláusula (sujeto + verbo); <b>despite / in spite of</b> + sustantivo o -ing. <b>However</b> va como inicio de frase nueva (con coma).</p>`,
+mist:["<s>I enjoy to listen</s> → I enjoy <b>listening</b>.","<s>She decided looking for</s> → decided <b>to look</b> for.","<s>He's good at to draw</s> → good at <b>drawing</b>.","<s>You like it, do you?</s> → You like it, <b>don't you</b>?","<s>Despite it was cold</s> → <b>Although</b> it was cold / Despite <b>the cold</b>.","<s>I look forward to see you</s> → to <b>seeing</b> you."],
+cases:[["'I enjoy ___ (listen) to music.'","enjoy + -ing → <b>listening</b>."],["'She decided ___ (look for) a job.'","decide + to → <b>to look for</b>."],["'He's good at ___ (draw).'","preposición + -ing → <b>drawing</b>."],["'She has never been to Peru, ___?'","never = negativo → <b>has she</b>."],["'___ the rain, we went out.'","+ sustantivo → <b>Despite</b>."],["'___ it was cold, he wore a T-shirt.'","+ cláusula → <b>Although</b>."]],
+q:[["I enjoy ____ to music.",["listening","to listen","listen","listened"],"enjoy + -ing."],
+["She decided ____ a new job.",["to look for","looking for","look for","looked for"],"decide + to."],
+["He's good at ____ pictures.",["drawing","to draw","draw","draws"],"Preposición + -ing."],
+["I'm looking forward to ____ you.",["seeing","see","to see","saw"],"to es preposición aquí → -ing."],
+["They want ____ to the party.",["to go","going","go","went"],"want + to."],
+["She suggested ____ to the cinema.",["going","to go","go","went"],"suggest + -ing."],
+["I can't afford ____ a new car.",["to buy","buying","buy","bought"],"afford + to."],
+["You should avoid ____ junk food.",["eating","to eat","eat","ate"],"avoid + -ing."],
+["I stopped ____ because it was bad for my health.",["smoking","to smoke","smoke","smoked"],"stop + -ing = dejar de."],
+["I forgot ____ the door, so someone came in.",["to lock","locking","lock","locked"],"forget + to = olvidar hacer."],
+["He's very good at cooking, ____?",["isn't he","doesn't he","is he","hasn't he"],"Afirmativa con be → isn't he."],
+["You didn't call her, ____?",["did you","didn't you","do you","have you"],"Negativa → tag afirmativa."],
+["Let's go out, ____?",["shall we","will we","don't we","let we"],"Let's → shall we."],
+["She has never been to Peru, ____?",["has she","hasn't she","does she","is she"],"never es negativo."],
+["I'm tired ____ I didn't sleep well.",["because","because of","although","so"],"because + cláusula."],
+["____ the rain, we went out.",["Despite","Although","Because","However"],"Despite + sustantivo."],
+["I was tired. ____, I finished the report.",["However","Although","Despite","Because"],"However al inicio de frase."],
+["She studied hard, ____ she passed the exam.",["so","because","although","despite"],"so = resultado."],
+["____ it was cold, he wore a T-shirt.",["Although","Despite","However","Because of"],"Although + cláusula."],
+["I took a map ____ I wouldn't get lost.",["so that","because","although","in spite"],"so that = propósito."],
+["He didn't go out ____ the bad weather.",["because of","because","although","despite"],"because of + sustantivo."]]
+});
+</script>
+<script>
+(function(){
+const P1="Hi Ana, I'm writing to tell you about my trip. Last week I went to Cusco with my cousins. We took a night bus, which was cheap but very uncomfortable, so we were exhausted when we arrived. On the first day we visited the main square and ate in a small restaurant where we tried cuy for the first time. The next day we were going to climb Rainbow Mountain, but it was raining, so we stayed in the hotel and played cards. I wish we had more time, because I haven't seen Machu Picchu yet. I'm planning to go back in December. Write soon! Lucia";
+const P2="NOTICE. Library opening hours: The library is open from Monday to Friday, 9 a.m. to 8 p.m., and on Saturdays from 10 a.m. to 2 p.m. It is closed on Sundays and public holidays. Students can borrow up to five books for two weeks. If you return a book late, you will have to pay a fine of 50 cents per day. Books can be renewed online unless another student has reserved them. Silence must be kept in the reading rooms, and mobile phones must be switched off.";
+const P3="Many teenagers spend more than five hours a day on their phones. Experts say this habit can affect sleep, because the blue light from screens makes it harder to fall asleep. A recent study found that students who turned off their phones an hour before bed slept better and got higher marks. However, the researchers admit that phones are also useful: they allow young people to keep in touch with friends and to learn new things online. The key, they say, is balance. Parents should talk to their children about using technology sensibly instead of simply banning it.";
+const P4="When Tom woke up, the sun was already shining. He looked at his watch and jumped out of bed: it was 8:30, and his exam started at nine! He hadn't set the alarm the night before because he had been studying until very late. He got dressed quickly, grabbed an apple and ran to the bus stop. The bus had already left, so he decided to take a taxi. Unfortunately, there was a lot of traffic. He arrived at 9:10, but the teacher allowed him to enter the exam room. Tom sat down, took a deep breath and started writing.";
+const P5="Join Green Gym! Do you want to get fit and help the environment at the same time? Green Gym organises outdoor activities such as planting trees, cleaning parks and building paths. No experience is necessary, and all the equipment is provided. Sessions take place every Saturday morning at 9 a.m. in Central Park. Membership is free for students and costs $10 a month for adults. Come along for a free trial session and bring a bottle of water!";
+const P6="Interviewer: What do you do in your free time? Carla: I'm a nurse, so I work long shifts and I don't have much free time. But when I can, I go cycling in the mountains. I've been doing it for about ten years. Last year I even took part in a race, though I didn't win. Interviewer: Do you plan to enter again? Carla: Definitely! If I train hard this winter, I think I'll do much better next year.";
+const P7="Maria is a nurse who works at a city hospital. She usually starts work at 7 a.m. and finishes at 3 p.m. Every day she cycles to work because she thinks it is cheaper and healthier than taking the bus. Last month she bought a new bike, but someone stole it after only one week. Now she is saving money to buy another one, and this time she is going to buy a strong lock.";
+const P8="Many people think that learning a language is difficult, but experts say that the key is practice. If you study for twenty minutes every day, you will improve faster than if you study for three hours once a week. It is also important to use the language in real situations, for example by watching films or talking to native speakers. Unless you practise regularly, you will forget what you have learned.";
+(window.MODS=window.MODS||[]).push(
+{n:13,id:"m13",title:"13 · Phrasal verbs y colocaciones",
+theory:`<h2>Multiword (phrasal) verbs</h2>
+<p>Verbo + partícula (up, down, off, on, out, in, away...). El significado suele cambiar: <i>look</i> (mirar) → <i>look for</i> (buscar), <i>look after</i> (cuidar), <i>look up</i> (consultar).</p>
+<table><tr><th>Tipo</th><th>Regla</th><th>Ejemplo</th></tr>
+<tr><td><b>Transitivo separable</b></td><td>El objeto puede ir en medio o al final. Si es pronombre, SIEMPRE en medio.</td><td><span class="ex">Turn off the TV. / Turn the TV off. / Turn <b>it</b> off. (✘ turn off it)</span></td></tr>
+<tr><td><b>Transitivo inseparable</b></td><td>El objeto va siempre después de la partícula.</td><td><span class="ex">I'm looking after my brother. / looking after <b>him</b>.</span></td></tr>
+<tr><td><b>Intransitivo</b></td><td>No lleva objeto.</td><td><span class="ex">The plane took off. My car broke down. Don't give up!</span></td></tr></table>
+<h3>Los más frecuentes (agrupados)</h3>
+<p><b>turn:</b> on/off/up/down · <b>take:</b> off, after (parecerse), up (empezar un hobby) · <b>give:</b> up, back · <b>get:</b> on with, up, over, along · <b>look:</b> for, after, up, forward to, out · <b>put:</b> off (posponer), on, out · <b>come:</b> across, back · <b>break:</b> down, up · <b>find:</b> out · <b>set:</b> up · <b>carry on, go on</b> (continuar) · <b>fill in</b> · <b>call off</b> (cancelar) · <b>bring up</b> · <b>run out of</b>.</p>
+<h2>Colocaciones: make / do / take / have</h2>
+<table><tr><th>make</th><th>do</th><th>take</th><th>have</th></tr>
+<tr><td>a decision, a mistake, money, an effort, a phone call, progress, a noise, friends</td><td>homework, the housework, the shopping, your best, business, an exercise, a favour</td><td>a photo, a break, a risk, a shower/bath, a taxi, medicine, an exam, advice</td><td>a shower, a look, a rest, a party, breakfast, a good time, a problem, a conversation</td></tr></table>
+<p><b>Otras:</b> pay attention · keep in touch · save time/money · catch a cold / a bus · break a promise · tell the truth / a lie · give advice · miss the bus · lose weight · reach a goal · set an alarm.</p>`,
+mist:["<s>turn off it</s> → turn <b>it</b> off.","<s>look after for</s> → look after (cuidar) ≠ look for (buscar).","<s>do a mistake</s> → <b>make</b> a mistake.","<s>make homework</s> → <b>do</b> homework."],
+cases:[["'Could you ___ the TV? It's too loud.'","bajar el volumen → <b>turn down</b>."],["'I'm ___ my keys.'","buscar → <b>looking for</b>."],["'We ran ___ milk.'","quedarse sin → <b>ran out of</b>."],["'We need to ___ a decision.'","colocación → <b>make</b>."],["'Please ___ attention.'","<b>pay</b> attention."]],
+q:[["Could you ____ the TV? It's too loud.",["turn down","turn up","turn into","turn over"],"turn down = bajar volumen."],
+["I'm ____ my keys. Have you seen them?",["looking for","looking after","looking up","looking at"],"look for = buscar."],
+["She ____ her little brother while her parents work.",["looks after","looks for","looks up","looks out"],"look after = cuidar."],
+["Don't ____! You can do it.",["give up","give out","give off","give way"],"give up = rendirse."],
+["We ran ____ milk, so I went to the shop.",["out of","away","off","into"],"run out of = quedarse sin."],
+["I'll ____ what time the train leaves.",["find out","find in","find up","find over"],"find out = averiguar."],
+["The plane ____ at 6 a.m.",["took off","took out","took up","took in"],"take off = despegar."],
+["Please ____ this form.",["fill in","fill on","fill at","fill by"],"fill in = rellenar."],
+["The match was ____ because of the rain.",["called off","called up","called in","called out"],"call off = cancelar."],
+["My car ____ on the motorway.",["broke down","broke up","broke out","broke in"],"break down = averiarse."],
+["I get ____ well with my colleagues.",["on","in","at","by"],"get on (well) with = llevarse bien."],
+["He ____ some old photos in the attic.",["came across","came up","came off","came out"],"come across = encontrar por casualidad."],
+["Please ____ your shoes before entering.",["take off","take out","take up","take on"],"take off = quitarse."],
+["She was ____ by her grandparents.",["brought up","brought in","brought on","brought off"],"bring up = criar."],
+["It's dark. Can you ____ the light?",["turn on","turn at","turn into","turn up"],"turn on = encender."],
+["I don't know this word. Let me ____ it ____ in the dictionary.",["look / up","look / for","look / after","look / at"],"look up = consultar."],
+["They decided to ____ the wedding until next year.",["put off","put on","put out","put up"],"put off = posponer."],
+["Let's ____ in touch.",["keep","hold","make","do"],"keep in touch."],
+["We need to ____ a decision soon.",["make","do","take place","have done"],"make a decision."],
+["Please ____ attention to the teacher.",["pay","give","make","do"],"pay attention."],
+["I need to ____ my homework before dinner.",["do","make","take","have"],"do homework."],
+["He ____ a photo of the sunset.",["took","made","did","gave"],"take a photo."]],
+vocab:[["Phrasal verbs",[["turn on / off","","encender / apagar"],["turn up / down","","subir / bajar (volumen)"],["look for","","buscar"],["look after","","cuidar"],["look up","","buscar (en diccionario)"],["look forward to + -ing","","esperar con ganas"],["give up","","rendirse / dejar"],["find out","","averiguar"],["take off","","despegar / quitarse"],["take up","","empezar un hobby"],["get on with","","llevarse bien con"],["get up","","levantarse"],["get over","","superar (enfermedad)"],["put off","","posponer"],["put on","","ponerse (ropa)"],["come across","","encontrar por casualidad"],["break down","","averiarse"],["break up","","terminar (relación)"],["carry on","","continuar"],["fill in","","rellenar"],["call off","","cancelar"],["bring up","","criar / mencionar"],["run out of","","quedarse sin"],["set up","","fundar / montar"],["turn out","","resultar"],["work out","","resolver / hacer ejercicio"],["check in / out","","registrarse / salir (hotel)"],["hang out","","pasar el rato"],["sort out","","arreglar / ordenar"],["come back","","volver"]]],
+["Colocaciones",[["make a decision","","tomar una decisión"],["make a mistake","","cometer un error"],["make money","","ganar dinero"],["make an effort","","hacer un esfuerzo"],["do homework","","hacer la tarea"],["do the shopping","","hacer las compras"],["do your best","","hacer lo mejor"],["take a photo","","sacar una foto"],["take a break","","tomarse un descanso"],["take a risk","","correr un riesgo"],["have a shower","","ducharse"],["have a good time","","pasarla bien"],["pay attention","","prestar atención"],["keep in touch","","mantenerse en contacto"],["save time","","ahorrar tiempo"],["catch a cold","","resfriarse"],["tell the truth","","decir la verdad"],["break a promise","","romper una promesa"]]]]
+},
+{n:14,id:"m14",title:"14 · Vocabulario y lenguaje funcional",
+theory:`<h2>Cómo estudiar vocabulario y funciones</h2>
+<p>El examen mide <b>vocabulario</b> (temas cotidianos) y <b>lenguaje funcional</b> (qué decir en cada situación). Para funciones: memoriza <b>pregunta → respuesta típica</b>. Mira la pestaña <b>Vocabulario</b> de este tema y usa el botón de ocultar español para autoevaluarte.</p>
+<h2>Lenguaje funcional (pregunta → respuesta)</h2>
+<table><tr><th>Situación</th><th>Frases típicas</th></tr>
+<tr><td>Disculparse</td><td>I'm sorry I'm late. → <i>Don't worry about it. / It doesn't matter. / That's OK.</i></td></tr>
+<tr><td>Agradecer</td><td>Thanks a lot. → <i>You're welcome. / My pleasure. / No problem.</i></td></tr>
+<tr><td>Pedir un favor</td><td>Could you help me, please? Would you mind + -ing? → <i>Sure. / Of course. / Sorry, I can't.</i></td></tr>
+<tr><td>Invitar</td><td>Would you like to come to my party? → <i>I'd love to. / I'd love to, but I have other plans.</i></td></tr>
+<tr><td>Sugerencias</td><td>How about going to the beach? Why don't we...? Let's... Shall we...? → <i>Good idea! / Sounds great. / I'd rather not.</i></td></tr>
+<tr><td>Opinión / acuerdo</td><td>In my opinion... I think... → <i>I agree. / I don't agree. / That's true, but...</i></td></tr>
+<tr><td>Indicaciones</td><td>How do I get to the station? → <i>Go straight ahead, turn left at the corner, it's next to / opposite / between...</i></td></tr>
+<tr><td>Hotel</td><td>I'd like to check in. I have a reservation. Is breakfast included? What time is check-out?</td></tr>
+<tr><td>Restaurante</td><td>Could I see the menu? I'll have the soup. Could we have the bill, please?</td></tr>
+<tr><td>Tienda</td><td>How much is it? Can I try it on? It's too small. Do you have it in a larger size?</td></tr>
+<tr><td>Teléfono</td><td>Can I speak to Mr. Lopez? → <i>Hold on, please. / Can I take a message? / I'll put you through.</i></td></tr>
+<tr><td>Salud / simpatía</td><td>What's the matter? I have a headache. → <i>I'm sorry to hear that. You should take an aspirin. Get well soon.</i></td></tr>
+<tr><td>Ofrecer</td><td>Can I help you? Would you like some more tea? → <i>Yes, please. / No, thanks. I'm fine.</i></td></tr>
+<tr><td>Permiso</td><td>Do you mind if I open the window? → <i>Not at all. / Go ahead. / Sorry, I'd rather you didn't.</i></td></tr>
+<tr><td>Felicitar / noticias</td><td>I passed my exam! → <i>Congratulations! Well done! / That's great news!</i> · I lost my job. → <i>I'm sorry to hear that. What a pity!</i></td></tr>
+<tr><td>Rechazar con cortesía</td><td>I'm afraid I can't come. → <i>What a pity! Maybe next time.</i></td></tr>
+<tr><td>Quejas</td><td>I'm afraid there's a problem with... I'd like a refund. This doesn't work.</td></tr>
+<tr><td>Aclarar</td><td>Sorry, could you repeat that? What do you mean? Let me explain...</td></tr></table>`,
+cases:[["'I'm really sorry I'm late.' ¿respuesta?","<b>Don't worry about it.</b> (nunca 'You're welcome')."],["'Would you like to come to my party?' (no puedes)","<b>I'd love to, but I have other plans.</b>"],["'I passed my driving test!'","<b>Congratulations!</b>"],["'I'd like to ___ in. I have a reservation.'","hotel → <b>check</b> in."],["'Can I ___ this jacket on?'","tienda → <b>try</b> on."]],
+q:[["'I'm really sorry I'm late.' — '____'",["Don't worry about it.","You're welcome.","Nice to meet you.","I agree."],"Respuesta a una disculpa."],
+["I'd like to ____ in, please. I have a reservation.",["check","look","come","sign up"],"check in = registrarse."],
+["'Would you like to come to my party?' — '____'",["I'd love to, but I have other plans.","Yes, it is.","No, I don't like.","I'm fine, thanks."],"Rechazo cortés."],
+["'Excuse me, how do I get to the station?' — '____'",["Go straight ahead and turn left at the corner.","It takes two hours to read.","I'm going by bus yesterday.","Yes, I know the station."],"Indicaciones."],
+["'How about going to the beach?' — '____'",["Good idea!","Yes, I do.","I'm going there.","It's beautiful."],"Respuesta a una sugerencia."],
+["'Could you open the window?' — '____'",["Sure, no problem.","You're welcome.","Yes, I could.","I'm sorry to hear that."],"Respuesta a una petición."],
+["'I've got a terrible headache.' — '____'",["I'm sorry to hear that. You should take an aspirin.","Congratulations!","You're welcome.","How nice!"],"Simpatía + consejo."],
+["'Can I speak to Mr. Lopez?' — '____'",["Hold on, please. I'll put you through.","He's very tall.","I'm speaking you.","Yes, I can speak."],"Teléfono."],
+["'Thanks for your help.' — '____'",["You're welcome.","Pleased to meet you.","Take care of it.","Good idea."],"Respuesta a un agradecimiento."],
+["'Would you like some more tea?' — '____'",["No, thanks. I'm fine.","Yes, I would like.","No, I'm not.","I don't have."],"Respuesta a un ofrecimiento."],
+["'What's the matter?' — '____'",["I've lost my passport.","It's Monday.","Yes, there is.","At 5 o'clock."],"What's the matter? = ¿qué pasa?"],
+["'Do you mind if I open the window?' — '____'",["Not at all.","I mind it.","It doesn't mind.","Yes, I am."],"'Not at all' = no hay problema."],
+["'I passed my driving test!' — '____'",["Congratulations!","Sorry to hear that.","Bad luck.","Take care."],"Felicitar."],
+["'I'm afraid I can't come tonight.' — '____'",["What a pity! Maybe next time.","You're welcome.","Of course I can.","Good luck."],"Respuesta a una negativa."],
+["At a restaurant: 'Could we have the ____, please?'",["bill","cost","pay","price"],"the bill = la cuenta."],
+["In a shop: 'Can I ____ this jacket on?'",["try","test","taste","see"],"try on = probarse."],
+["'It's too small.' — 'Do you have it in a ____ size?'",["larger","more large","biggest","largest"],"Comparativo de large."],
+["She never spends money. She's very ____.",["mean","generous","friendly","shy"],"mean = tacaño."],
+["I have a terrible ____. I need an aspirin.",["headache","earring","backpack","toothpaste"],"headache = dolor de cabeza."],
+["A person who steals things from houses is a ____.",["burglar","tourist","customer","waiter"],"burglar = ladrón de casas."],
+["The opposite of 'generous' is ____.",["mean","kind","rich","polite"],"generous ≠ mean."],
+["I'm saving money; I can't ____ a new phone yet.",["afford","pay","cost","spend"],"can't afford = no puedo costear."],
+["A person who works with sick people in a hospital is a ____.",["nurse","lawyer","farmer","pilot"],"nurse = enfermero/a."],
+["Global warming is part of ____ change.",["climate","weather","season","cloud"],"climate change."],
+["We should ____ paper and plastic to protect the environment.",["recycle","waste","burn","throw"],"recycle = reciclar."],
+["She's very ____. She always tells the truth.",["honest","rude","lazy","mean"],"honest = honesta."]],
+vocab:[["Personalidad y sentimientos",[["shy","","tímido"],["outgoing","","extrovertido"],["generous","","generoso"],["mean / stingy","","tacaño"],["lazy","","perezoso"],["hard-working","","trabajador"],["bossy","","mandón"],["honest","","honesto"],["rude / polite","","grosero / educado"],["patient","","paciente"],["confident","","seguro de sí"],["reliable","","confiable"],["worried","","preocupado"],["relieved","","aliviado"],["embarrassed","","avergonzado"],["excited","","emocionado"],["annoyed","","molesto"],["jealous","","celoso"],["proud","","orgulloso"],["disappointed","","decepcionado"],["exhausted","","agotado"]]],
+["Trabajo, estudio y dinero",[["employee","","empleado"],["boss","","jefe"],["salary","","sueldo"],["apply for a job","","postular a un trabajo"],["interview","","entrevista"],["career","","carrera"],["retire","","jubilarse"],["degree","","título"],["deadline","","fecha límite"],["colleague","","colega"],["resign","","renunciar"],["fired","","despedido"],["save","","ahorrar"],["spend","","gastar"],["waste","","desperdiciar"],["borrow / lend","","pedir prestado / prestar"],["afford","","poder costear"],["owe","","deber (dinero)"],["earn","","ganar (sueldo)"],["bill / receipt","","cuenta / boleta"]]],
+["Salud y cuerpo",[["headache","","dolor de cabeza"],["stomachache","","dolor de estómago"],["fever","","fiebre"],["cough","","tos"],["sore throat","","dolor de garganta"],["injury","","lesión"],["symptom","","síntoma"],["prescription","","receta médica"],["healthy / fit","","sano / en forma"],["recover","","recuperarse"],["knee","","rodilla"],["shoulder","","hombro"],["ankle","","tobillo"],["wrist","","muñeca"],["neck","","cuello"],["chest","","pecho"]]],
+["Viajes, transporte y ciudad",[["flight","","vuelo"],["passport","","pasaporte"],["luggage","","equipaje"],["delay","","retraso"],["platform","","andén"],["ticket","","boleto"],["journey / trip","","viaje"],["sightseeing","","turismo"],["gate","","puerta de embarque"],["bank","","banco"],["post office","","correo"],["chemist's / pharmacy","","farmacia"],["library","","biblioteca"],["crossroads","","cruce"],["roundabout","","rotonda"],["bridge","","puente"],["traffic jam","","embotellamiento"],["skyscraper","","rascacielos"],["suburb","","suburbio"],["opposite / next to / between","","frente a / al lado de / entre"]]],
+["Medio ambiente, tecnología, crimen y noticias",[["pollution","","contaminación"],["climate change","","cambio climático"],["global warming","","calentamiento global"],["recycle","","reciclar"],["endangered","","en peligro de extinción"],["waste","","residuos"],["renewable energy","","energía renovable"],["drought / flood","","sequía / inundación"],["download / upload","","descargar / subir"],["device","","dispositivo"],["password","","contraseña"],["software / app","","programa / aplicación"],["charge (a phone)","","cargar"],["steal","","robar"],["thief / burglar","","ladrón"],["arrest","","arrestar"],["victim","","víctima"],["headline","","titular"],["article / report","","artículo / reporte"]]],
+["Ropa, comida y falsos amigos",[["sleeve","","manga"],["collar","","cuello (camisa)"],["belt","","cinturón"],["scarf","","bufanda"],["sneakers","","zapatillas"],["fit / suit / match","","quedar (talla) / favorecer / combinar"],["actually","","en realidad (no 'actualmente')"],["library","","biblioteca (no 'librería')"],["embarrassed","","avergonzado (no 'embarazada')"],["sensible","","sensato (no 'sensible')"],["eventually","","finalmente (no 'eventualmente')"],["realize","","darse cuenta (no 'realizar')"],["attend","","asistir (assist = ayudar)"],["fabric","","tela (no 'fábrica')"],["lecture","","conferencia/clase (no 'lectura')"]]]]
+},
+{n:15,id:"m15",title:"15 · Comprensión de lectura",
+theory:`<h2>Estrategia de lectura en 5 pasos</h2>
+<p><b>1.</b> Lee primero las preguntas (10 segundos): sabrás qué buscar. <b>2.</b> Lee el texto una vez completa, subrayando mentalmente nombres, números, fechas y conectores. <b>3.</b> Vuelve al texto para ubicar cada respuesta (no respondas de memoria). <b>4.</b> Elimina opciones que <b>contradicen</b> el texto o agregan información que no aparece. <b>5.</b> La respuesta correcta casi siempre es una <b>paráfrasis</b> (otras palabras, mismo significado).</p>
+<h2>Tipos de pregunta</h2>
+<table><tr><th>Tipo</th><th>Cómo resolverla</th></tr>
+<tr><td>Detalle ("What happened to...?")</td><td>Busca la palabra clave en el texto y lee la oración alrededor.</td></tr>
+<tr><td>Idea principal</td><td>¿De qué trata TODO el texto? Descarta opciones demasiado específicas o demasiado generales.</td></tr>
+<tr><td>Vocabulario en contexto</td><td>Sustituye cada opción en la oración; usa el contexto.</td></tr>
+<tr><td>Inferencia ("The writer probably feels...")</td><td>La respuesta no está escrita literal, pero se deduce de lo que sí dice.</td></tr>
+<tr><td>Referencia ("What does 'it' refer to?")</td><td>Mira la oración anterior.</td></tr>
+<tr><td>Verdadero/Falso/No dice</td><td>Si el texto no lo menciona, no es correcto.</td></tr></table>
+<h2>Trampas comunes</h2>
+<p>• Opciones que repiten palabras del texto pero cambian el sentido. • Palabras absolutas (all, never, always, only) sin respaldo. • Respuestas verdaderas en la vida real pero que el texto no dice. • Confundir quién hizo qué (Tom vs el profesor).</p>
+<h2>Gramática que te ayuda a entender</h2>
+<p>Conectores: <b>however / although</b> (contraste), <b>because / so</b> (causa/resultado), <b>unless</b> (a menos que), <b>instead of</b> (en lugar de). Tiempos: <b>had + participio</b> = pasó antes; <b>will / is going to</b> = plan o predicción.</p>
+<p class="warn">Practica leyendo cada texto y respondiendo en la pestaña Ejercicios. Después de contestar, lee la explicación para ver DÓNDE estaba la respuesta en el texto.</p>`,
+cases:[["Texto: 'Last month she bought a new bike, but someone stole it after only one week.' Pregunta: What happened to her bike?","Paráfrasis: 'stole' → <b>It was stolen.</b>"],["Texto: 'Unless you practise regularly, you will forget...' Pregunta: What will happen if you don't practise?","'Unless' = if not → <b>You will forget what you learned.</b>"],["Texto: 'Membership is free for students.' Pregunta: Who doesn't pay?","<b>Students.</b>"]],
+q:[
+["Why were Lucia and her cousins exhausted when they arrived?",["The night bus was very uncomfortable.","They had climbed a mountain.","They had played cards all night.","The trip was too expensive."],"'night bus ... very uncomfortable, so we were exhausted'.",P1],
+["What did they do on the second day?",["They stayed in the hotel and played cards.","They climbed Rainbow Mountain.","They visited Machu Picchu.","They ate cuy."],"'it was raining, so we stayed in the hotel and played cards'.",P1],
+["Why didn't they climb Rainbow Mountain?",["Because it was raining.","Because they were too tired.","Because it was too expensive.","Because it was closed."],"'it was raining'.",P1],
+["What does Lucia plan to do in December?",["Go back to Cusco.","Stay at home.","Go to the beach.","Write another email."],"'I'm planning to go back in December'.",P1],
+["When is the library closed?",["On Sundays and public holidays.","On Saturdays.","Every evening.","On Mondays."],"'closed on Sundays and public holidays'.",P2],
+["How many books can students borrow?",["Up to five.","Up to two.","Only one.","As many as they want."],"'up to five books for two weeks'.",P2],
+["What happens if you return a book late?",["You pay a fine.","You lose your card.","You can't enter again.","Nothing."],"'a fine of 50 cents per day'.",P2],
+["When can't you renew a book online?",["When another student has reserved it.","When it's Saturday.","When it's too old.","When you have a fine."],"'unless another student has reserved them'.",P2],
+["According to experts, what can phone use affect?",["Sleep.","Eyesight only.","Friendships.","Hunger."],"'this habit can affect sleep'.",P3],
+["What did the study find?",["Students who turned off their phones before bed slept better and got higher marks.","Phones make students smarter.","Students sleep better with phones.","Parents don't talk to their children."],"Segunda frase del estudio.",P3],
+["What is the researchers' attitude towards phones?",["Phones are useful, but they must be used in balance.","Phones should be banned.","Phones are completely harmless.","Phones are useless."],"'phones are also useful ... The key is balance'.",P3],
+["What should parents do, according to the text?",["Talk to their children about using technology sensibly.","Ban phones.","Buy new phones.","Turn off the wifi at night."],"'instead of simply banning it'.",P3],
+["Why did Tom wake up late?",["He hadn't set the alarm.","His watch was broken.","The bus was late.","He was ill."],"'He hadn't set the alarm the night before'.",P4],
+["What time did the exam start?",["At nine.","At 8:30.","At 9:10.","At ten."],"'his exam started at nine'.",P4],
+["Why did Tom take a taxi?",["The bus had already left.","He didn't like buses.","The bus stop was far.","The taxi was cheaper."],"'The bus had already left'.",P4],
+["How did the teacher react when Tom arrived late?",["The teacher allowed him to enter.","The teacher sent him home.","The teacher gave him extra time.","The teacher was angry."],"'allowed him to enter the exam room'.",P4],
+["What is Green Gym?",["A group that does outdoor activities that help the environment.","An indoor gym.","A school for gardeners.","A shop for sports equipment."],"'outdoor activities such as planting trees'.",P5],
+["Who needs previous experience to join?",["Nobody.","Students.","Adults.","Only trainers."],"'No experience is necessary'.",P5],
+["How much does membership cost for adults?",["$10 a month.","It's free.","$10 a year.","$10 per session."],"'$10 a month for adults'.",P5],
+["What should you bring to a trial session?",["A bottle of water.","Equipment.","$10.","A membership card."],"'bring a bottle of water'.",P5],
+["What is Carla's job?",["She is a nurse.","She is a cyclist.","She is a journalist.","She is a teacher."],"'I'm a nurse'.",P6],
+["How long has Carla been cycling?",["About ten years.","For one year.","Since she was a child.","For two months."],"'for about ten years'.",P6],
+["What happened in last year's race?",["She took part but didn't win.","She won.","She didn't go.","She fell and stopped."],"'took part in a race, though I didn't win'.",P6],
+["What will Carla do to improve?",["Train hard this winter.","Buy a new bike.","Change her job.","Stop cycling."],"'If I train hard this winter...'",P6],
+["Why does Maria cycle to work?",["Because it is cheaper and healthier.","Because her hospital is far.","Because she has no money for a bus.","Because she likes to be late."],"'cheaper and healthier than taking the bus'.",P7],
+["What happened to Maria's new bike?",["Someone stole it.","She sold it.","It broke after a week.","She lost it at the hospital."],"'someone stole it'.",P7],
+["What is Maria going to do now?",["Buy another bike and a strong lock.","Take the bus every day.","Stop working at the hospital.","Ask the police for money."],"'she is going to buy a strong lock'.",P7],
+["What time does Maria finish work?",["At 3 p.m.","At 7 a.m.","At 3 a.m.","At 7 p.m."],"'starts at 7 a.m. and finishes at 3 p.m.'",P7],
+["What is the main idea of the text?",["Regular practice is the best way to learn a language.","Languages are impossible to learn.","You must study three hours a week.","Films are better than books."],"Idea central.",P8],
+["According to the text, which is better?",["Studying twenty minutes every day.","Studying three hours once a week.","Studying only before an exam.","Studying only with native speakers."],"'twenty minutes every day ... improve faster'.",P8],
+["'Native speakers' are people who ____.",["speak the language as their first language","are learning the language","teach at universities","live abroad"],"native speaker = hablante nativo.",P8],
+["What will happen if you don't practise regularly?",["You will forget what you have learned.","You will improve faster.","You will watch more films.","You will become a native speaker."],"'Unless you practise regularly, you will forget'.",P8]
+]});
+})();
+</script>
+
+<script>
+const MODS=(window.MODS||[]).sort((a,b)=>a.n-b.n);
+let S={};try{S=JSON.parse(localStorage.getItem('est2')||'{}')}catch(e){}
+S.best=S.best||{};S.wrong=S.wrong||{};S.days=S.days||{};S.mocks=S.mocks||[];
+const save=()=>{try{localStorage.setItem('est2',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),view=$('#view'),nav=$('#nav');
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const modById=id=>MODS.find(m=>m.id===id);
+// banco de preguntas
+const BANK=[];MODS.forEach(m=>(m.q||[]).forEach((x,i)=>BANK.push({id:m.id+':'+i,mod:m.title,q:x[0],o:x[1],e:x[2],p:x[3]||null})));
+const byId=id=>BANK.find(b=>b.id===id);
+
+const PLAN=[
+["3 nov","Presente (simple/continuo) + estado",["m1"],"Haz todo el módulo 1. Memoriza verbos de estado."],
+["4 nov","Pasado simple + Present perfect",["m2","m3"],"Irregulares (lista) y for/since/just/already/yet."],
+["5 nov","Perfect continuo + Futuros",["m4"],"going to/will/continuous/perfect + time clauses."],
+["6 nov","Pasados narrativos + used to/would",["m5"],"Orden de acciones: past simple / continuous / perfect."],
+["7 nov","Condicionales + wishes/regrets",["m6"],"Escribe de memoria los 4 condicionales."],
+["8 nov","Modales",["m7"],"Deducción (must/might/can't) y obligación."],
+["9 nov","Pasiva + causativa  ⭐ Simulacro 1",["m8"],"Al terminar: Simulacro aleatorio (50 preguntas, 60 min)."],
+["10 nov","Sustantivos, artículos, cuantificadores, pronombres",["m9"],"Contables/incontables y many/much/few/little."],
+["11 nov","Adjetivos y adverbios",["m10"],"Comparativos, superlativos, too/enough/so/such."],
+["12 nov","Relativas + estilo indirecto",["m11"],"Retroceso de tiempos y who/which/whose."],
+["13 nov","Gerundio/infinitivo, tags, linking words",["m12"],"Lista de verbos + ing / to."],
+["14 nov","Phrasal verbs, colocaciones, vocabulario y funciones",["m13","m14"],"Memoriza con español oculto."],
+["15 nov","Lectura + ⭐ Simulacro 2",["m15"],"Practica lectura y haz el simulacro cronometrado."],
+["16 nov","Repaso de errores + Simulacro 3 + dormir temprano",[],"Usa 'Mis errores' y el simulacro. No estudies nada nuevo."]
+];
+function setNav(cur){nav.innerHTML='';[['plan','🗓 Plan'],['temas','📚 Temas'],['vocab','🔤 Vocabulario'],['mock','⏱ Simulacro'],['err','❌ Mis errores']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t+(k==='err'?` (${Object.keys(S.wrong).length})`:'');b.className=cur===k?'on':'';b.onclick=()=>go(k);nav.appendChild(b)})}
+function go(k,arg){S.cur=k=='mod'?'temas':k;setNav(S.cur);scrollTo(0,0);({plan:vPlan,temas:vTemas,vocab:vVocab,mock:vMock,err:vErr,mod:()=>vMod(arg)})[k]()}
+
+function modPct(m){const b=S.best[m.id];return b?Math.round(b*100/m.q.length):0}
+function vPlan(){const done=PLAN.filter((_,i)=>S.days[i]).length;
+ view.innerHTML=`<div class="card"><h2>Plan de 14 días</h2><p class="mut">Examen: 17 de noviembre. Cada día: estudia teoría → casos → ejercicios hasta ≥80% → anota errores. Los fallos se guardan solos en "Mis errores".</p>
+ <div class="bar"><i style="width:${done*100/PLAN.length}%"></i></div><div class="mut">${done}/${PLAN.length} días completados</div></div>`+
+ PLAN.map(([d,t,ms,n],i)=>`<div class="card"><label><input type="checkbox" ${S.days[i]?'checked':''} onchange="S.days[${i}]=this.checked;save();vPlan()"> <b>Día ${i+1} · ${d}</b> — ${t}</label>
+ <div class="mut">${n}</div>${ms.map(id=>{const m=modById(id);return m?`<button class="btn o" style="margin:6px 6px 0 0" onclick="go('mod','${id}')">${m.title} (${modPct(m)}%)</button>`:''}).join('')}
+ ${t.includes('Simulacro')?`<button class="btn" style="margin-top:6px" onclick="go('mock')">Ir al simulacro</button>`:''}</div>`).join('')}
+function vTemas(){view.innerHTML=`<div class="grid">`+MODS.map(m=>`<div class="mod" onclick="go('mod','${m.id}')"><b>${m.title}</b><div class="mut">${m.q.length} ejercicios · mejor: ${modPct(m)}%</div><div class="bar"><i style="width:${modPct(m)}%"></i></div></div>`).join('')+`</div>`}
+
+function vMod(id,tab='t'){const m=modById(id);setNav('temas');
+ const tabs=[['t','Teoría'],['c','Casos resueltos'],['e','Ejercicios']].concat(m.vocab?[['v','Vocabulario']]:[]);
+ view.innerHTML=`<h2>${m.title}</h2><div class="tabs">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="vMod('${id}','${k}')">${n}</button>`).join('')}</div><div id="body"></div>`;
+ const b=$('#body');
+ if(tab==='t')b.innerHTML=`<div class="card">${m.theory}</div>${m.mist?`<div class="card"><h2>⚠️ Errores típicos</h2>${m.mist.map(x=>`<div class="warn">${x}</div>`).join('')}</div>`:''}<button class="btn" onclick="vMod('${id}','c')">Siguiente: casos resueltos →</button>`;
+ if(tab==='c'){b.innerHTML=`<div class="card"><h2>Casos resueltos paso a paso</h2>${m.cases.map(([a,r])=>`<div class="w">${a}<br>➜ ${r}</div>`).join('')}</div><button class="btn" onclick="vMod('${id}','e')">Ir a ejercicios →</button>`}
+ if(tab==='e'){b.innerHTML=`<div class="card"><h2>Ejercicios <span class="score" id="sc"></span></h2><div class="mut">Haz clic en tu respuesta. Las que falles se guardan en “Mis errores”.</div><div id="qs"></div><button class="btn o" onclick="vMod('${id}','e')">Reiniciar (baraja opciones)</button></div>`;
+  runQuiz(BANK.filter(x=>x.id.startsWith(id+':')),$('#qs'),$('#sc'),id)}
+ if(tab==='v')b.innerHTML=vocabHTML(m.vocab,true);
+}
+function qHTML(it,n){return `${it.p?`<div class="passage">${it.p}</div>`:''}<div><b>${n}.</b> ${it.q}</div>`}
+function runQuiz(list,box,sc,modId){let ok=0;sc.textContent=`(0/${list.length})`;box.innerHTML='';
+ shuffleQs(list).forEach((it,n)=>{const d=document.createElement('div');d.className='q';d.innerHTML=qHTML(it,n+1);
+  sh(it.o.map((t,i)=>({t,c:i===0}))).forEach(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+   b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');b.classList.add(op.c?'ok':'bad');
+    if(op.c){ok++;delete S.wrong[it.id]}else{S.wrong[it.id]=1;[...d.querySelectorAll('.opt')].find(x=>x.textContent===it.o[0]).classList.add('ok')}
+    sc.textContent=`(${ok}/${list.length})`;if(modId&&ok>(S.best[modId]||0))S.best[modId]=ok;save();setNav(S.cur||'temas')};d.appendChild(b)});
+  const x=document.createElement('div');x.className='exp';x.textContent='💡 '+it.e;d.appendChild(x);box.appendChild(d)})}
+function shuffleQs(l){return modIdOrder(l)}function modIdOrder(l){return l}
+
+function vErr(){const ids=Object.keys(S.wrong).filter(byId);
+ view.innerHTML=`<div class="card"><h2>Mis errores</h2><p class="mut">${ids.length?'Acierta cada una para quitarla de la lista. Repite hasta que quede vacía.':'¡No tienes errores guardados! Haz ejercicios en los temas o un simulacro.'}</p><span class="score" id="sc"></span><div id="qs"></div></div>`;
+ if(ids.length)runQuiz(sh(ids).map(byId),$('#qs'),$('#sc'))}
+
+function vocabHTML(V,hide){return `<div class="card"><button class="btn o" onclick="this.closest('#body,#view').classList.toggle('hid')">Ocultar/mostrar español (autoevaluación)</button> <span class="mut">Con el español oculto, pasa el mouse para ver.</span></div>`+V.map(([t,rows])=>`<div class="card"><h2>${t}</h2><table>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===r.length-1?'es':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}
+function vVocab(){const all=[];MODS.forEach(m=>m.vocab&&all.push(...m.vocab));view.innerHTML=all.length?vocabHTML(all):'<div class="card">Sin vocabulario.</div>'}
+
+// ---- Simulacro aleatorio ----
+let tid;
+function vMock(){clearInterval(tid);const last=S.mocks.slice(-5).reverse();
+ view.innerHTML=`<div class="card"><h2>Simulacro aleatorio</h2><p>50 preguntas tomadas del banco (${BANK.length} disponibles), 60 minutos, 2 puntos por acierto, apruebas con 38 aciertos (75%). Incluye 2 lecturas. No hay puntos en contra: responde todo.</p>
+ <button class="btn" onclick="startMock()">Comenzar</button> <a class="mut" href="simulacro.html">(o el simulacro fijo anterior)</a>
+ ${last.length?`<h3>Últimos intentos</h3>${last.map(r=>`<div class="mut">${r.d} — ${r.ok}/50 (${r.ok*2} pts)</div>`).join('')}`:''}</div>`}
+function startMock(){
+ const groups={};BANK.filter(b=>b.p).forEach(b=>(groups[b.p]=groups[b.p]||[]).push(b));
+ const gs=sh(Object.values(groups).filter(g=>g.length>=4)).slice(0,2).flatMap(g=>g.slice(0,4));
+ const rest=sh(BANK.filter(b=>!b.p)).slice(0,50-gs.length);
+ const items=[...rest,...gs].map(it=>({...it,ops:sh(it.o.map((t,i)=>({t,c:i===0})))}));let left=3600,ans={};
+ const paint=()=>{view.innerHTML=`<div class="timer"><span>Responde todas</span><span id="tm"></span></div>`+items.map((it,n)=>`<div class="card q" id="mq${n}">${qHTML(it,n+1)}${it.ops.map((o,i)=>`<button class="opt ${ans[n]===i?'sel':''}" onclick="mAns(${n},${i})">${o.t}</button>`).join('')}</div>`).join('')+`<button class="btn" onclick="if(confirm('¿Entregar examen?'))fin()">Entregar</button>`;tk()};
+ const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const tk=()=>{const t=$('#tm');if(t){t.textContent=fmt(left);t.parentElement.classList.toggle('low',left<300)}};
+ window.mAns=(n,i)=>{ans[n]=i;[...$('#mq'+n).querySelectorAll('.opt')].forEach((b,k)=>b.classList.toggle('sel',k===i))};
+ window.fin=()=>{clearInterval(tid);let ok=0;items.forEach((it,n)=>{const c=ans[n]!=null&&it.ops[ans[n]].c;if(c){ok++;delete S.wrong[it.id]}else S.wrong[it.id]=1});
+  S.mocks.push({d:new Date().toLocaleDateString(),ok});save();setNav('mock');
+  view.innerHTML=`<div class="card"><div class="mut">Resultado</div><div class="big" style="color:var(--${ok>=38?'ok':'bad'})">${ok*2} / 100</div><p>${ok} aciertos · ${ok>=38?'¡Aprobado!':'Faltaron '+(38-ok)+' aciertos para aprobar'}. Tus fallos se agregaron a “Mis errores”.</p><button class="btn" onclick="go('err')">Repasar errores</button> <button class="btn o" onclick="go('mock')">Nuevo simulacro</button></div>`+
+  items.map((it,n)=>{const a=ans[n],c=a!=null&&it.ops[a].c;return `<div class="card q done">${qHTML(it,n+1)}${it.ops.map((o,i)=>`<span class="opt ${o.c?'ok':i===a?'bad':''}">${o.t}</span>`).join('')}<div class="exp">${a==null?'Sin responder. ':''}${c?'✔ ':'✘ '}${it.e} <i>(${it.mod})</i></div></div>`}).join('')};
+ paint();tid=setInterval(()=>{if(--left<=0)fin();else tk()},1000)}
+go('plan');
+</script></body></html>
